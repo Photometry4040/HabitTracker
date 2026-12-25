@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Family Value — 내 성장</title>
+  <style>*{box-sizing:border-box}
+:root{--ink:#25221e;--muted:#403c38;--button:#a52b1b;--red:#e34432;--peach:#ffefe5;--line:#e4e4e4;--blue:#084b86;background:#fefdfc;color:var(--ink);font:16px/1.5 Inter,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+body,h1,h2,h3,p{margin:0}button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;min-width:44px;border-radius:8px}button:hover{background:#f9f7f6}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}.top,main{max-width:984px;margin:auto;padding:0 32px}.top,.brand,.heading,.meta,.action,.action-controls,.state-row,.weekly,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{min-height:68px}.brand{font:600 21px Graphik,Inter,sans-serif;letter-spacing:-.7px;gap:9px}.mark{width:25px;height:23px;display:flex;align-items:flex-end;gap:3px;transform:skew(-12deg)}.mark i{width:6px;border-radius:4px;background:var(--red);height:65%}.mark i:nth-child(2){height:100%}.mark i:last-child{height:42%}
+.meta,.date,.action-label,.record-count,.state-label,.reset,aside p,.note{font-size:14px;color:var(--muted)}.reset{padding:0 6px}.meta span{border-right:1px solid #d8d7d6;padding-right:14px}
+main{padding-top:54px;padding-bottom:calc(116px + env(safe-area-inset-bottom))}.date{margin-bottom:6px}.heading{align-items:baseline;flex-wrap:wrap;gap:4px}h1{font:600 38px/1.25 Graphik,Inter,sans-serif;letter-spacing:-1.2px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;margin-top:28px}.actions{border-top:2px solid var(--ink)}.action{padding:22px 0;gap:6px;border-bottom:1px solid var(--line)}.action-info{min-width:0}.action-title{font-size:18px;font-weight:600;letter-spacing:-.45px}.action-label{margin-top:5px}.action-controls,.state-row{gap:6px;flex-shrink:0}.action-controls button,.edit-btn{padding:0 10px;font-size:14px;color:var(--muted)}button[data-action=complete]{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}button[data-action=complete]:before{content:'';width:17px;height:17px;border:1.7px solid #605a54;border-radius:50%}button[data-action=complete]:hover{background:var(--peach)}button[data-action=complete]:hover:before{border-color:var(--red)}
+.state-label{display:flex;align-items:center;gap:6px;color:var(--ink)}.state-icon{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--peach);color:#9f281b;font-weight:700}.rest .state-icon{background:#f0efef;color:var(--muted)}.state-row .edit-btn{color:var(--blue)}
+aside{background:#fff6f0;border-radius:10px;align-self:start;padding:20px 22px}aside h2{font-size:15px;font-weight:600}.value{font-size:29px;color:var(--ink);font-weight:600;letter-spacing:-.5px;margin:5px 0}.unit{font-size:16px;margin-left:5px}.weekly{font-size:14px;flex-wrap:wrap;gap:4px}.weekly strong{white-space:nowrap}aside button{color:var(--blue);font-size:14px;text-align:left}aside section+section{border-top:1px solid #e9dcd4;margin-top:6px;padding-top:18px}.note{margin:20px 0;line-height:1.7}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:2}.nav-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-btn{border-radius:15px;color:var(--muted);font-size:14px}.nav-btn[aria-current]{background:var(--peach);color:var(--ink);font-weight:600}.nav-btn[aria-current]:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 6px 2px 0}
+.toast{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;border-radius:8px;background:#25221e;color:white;padding:10px 16px;opacity:0;pointer-events:none;font-size:14px}.toast.open{opacity:1}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{max-width:92vw;width:384px;border:1px solid var(--line);border-radius:15px;padding:24px;color:inherit}dialog::backdrop{background:#25221e55}dialog h2{font-size:21px}dialog p{color:var(--muted);margin:12px 0 20px}.dialog-actions{display:grid;gap:10px}.dialog-actions button{padding:10px 14px}.opt{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f9f7f6}.opt[aria-pressed=true]{background:var(--peach)}.opt[aria-pressed=true] strong:before{content:'✓ '}.dialog-actions .primary{background:var(--button);color:white;font-size:19px;font-weight:700;box-shadow:0 3px #ffb399}.primary:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:800px){.top,main{padding-inline:20px}.top{min-height:58px}.layout{grid-template-columns:1fr;gap:26px;margin-top:18px}main{padding-top:32px}h1{font-size:31px}.action{padding:18px 0}.action-title{font-size:16px}.action-controls button{padding:0 5px}.action-controls,.state-row{gap:3px}.action-label,.action-controls button,.state-label,.record-count,.meta,.reset{font-size:14px}aside{display:grid;grid-template-columns:1.3fr 1fr;padding:16px;gap:12px}aside section+section{border-top:0;border-left:1px solid #e9dcd4;margin:0;padding:0 0 0 14px}.value{font-size:24px}.weekly{font-size:14px}.brand{font-size:18px}.meta{gap:6px}.meta span{padding-right:8px}.top{gap:5px}.note{font-size:14px}}
+@media(max-width:480px){.action{flex-wrap:wrap}.action-controls{margin-left:auto}.action-title{overflow-wrap:anywhere}.action-label{font-size:14px}.action-controls button{padding:0 4px}.action-controls button[data-action=complete]{gap:4px}.brand{font-size:17px}.meta span{border:none;padding:0}.state-row{gap:6px}.top,main{padding-inline:16px}}
+@media(max-width:359px){aside{display:block}aside section+section{padding:12px 0 0;border:0;border-top:1px solid var(--line)}.top{flex-wrap:wrap}.action{align-items:start}.meta{flex-wrap:wrap}}
+
+.action-label,.record-count,.state-label,.nav-btn:not([aria-current]),.reset,aside button,.edit-btn,button[data-action=rest]{font-weight:500}
+.action-label,.weekly,.opt small{font-size:14px}
+.action-controls button,.nav-btn,aside button{font-size:15px}
+.top,.meta,.action{flex-wrap:wrap}
+@media(max-width:480px){.action-controls button,.nav-btn{font-size:14px}.action-controls{max-width:100%}.state-row{flex-wrap:wrap}.top{row-gap:0}.meta{margin-left:auto}}
+
+[hidden]{display:none!important}main:focus{outline:none}button{touch-action:manipulation}
+.dash{padding-top:38px}.dash h2{font-size:18px;font-weight:600}.segments{display:flex;padding:4px;background:#f0efef;border-radius:15px;gap:3px}.segments button{flex:1;padding:0 15px;font-size:14px;color:var(--muted);border-radius:12px;white-space:nowrap}.segments [aria-pressed=true]{background:white;font-weight:700;color:var(--ink)}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);gap:38px;margin-top:28px;align-items:start}.panel{background:#fff6f0;border-radius:10px;padding:24px}.small,.dash small,.dash summary{font-size:14px;color:var(--muted)}.big{font-size:36px;letter-spacing:-1px;font-weight:600;margin:3px 0}.big span{font-size:18px;letter-spacing:0}.split{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.link,summary{color:var(--blue);font-weight:600;font-size:14px}.feed{border-top:2px solid var(--ink);margin-top:12px}.entry{padding:14px 0;border-bottom:1px solid var(--line)}.entry small{display:block;margin-top:3px}.dash summary{cursor:pointer;padding:12px 0;color:var(--blue);min-height:44px}.dash details p{font-size:14px;line-height:1.7;margin-bottom:10px}.balance{display:flex;height:12px;background:#d7c3b8;border-radius:6px;overflow:hidden;margin:17px 0}.balance i{background:#a52b1b}.dash .sub{margin-top:26px}.bars{display:flex;align-items:end;gap:4px;margin-top:20px}.bars button{min-width:0;flex:1;padding:8px 0 4px;font-size:14px;color:var(--muted)}.bars button[aria-pressed=true]{background:#ffdfca;color:var(--ink);font-weight:700}.bars i{display:flex;height:96px;align-items:end;justify-content:center;border-bottom:1px solid #9a897e;margin-bottom:6px}.bars b{display:block;background:#b14330;width:48%;max-width:48px;border-radius:4px 4px 0 0}.bars button[aria-pressed=true] b{background:#822415}.bars button:disabled{cursor:default;background:none}.dash .small{line-height:1.65}.dash .entry strong{white-space:nowrap;font-size:15px}.dash .value{margin:0}.dash .caption{margin-top:14px}.dash .compact{margin-top:12px}.dash .compact button{padding:0 6px}.dash .foot{margin-top:18px}.dash .sideTitle{min-height:44px}.dash .blank{padding:22px 0;color:var(--muted)}.dash button:focus-visible{outline-offset:1px}.dash .metric{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){.board{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:18px}.dash{padding-top:22px}.panel{padding:16px}.dash .heading{align-items:center;gap:12px}.segments button{padding:0 10px}.dash .big{font-size:30px}.dash .sub{margin-top:18px}.bars i{height:74px}.bars{margin-top:10px}.dash .entry{padding:11px 0}.dash h2{font-size:17px}}
+@media(max-width:520px){.dash .heading .segments{width:100%}.segments button{padding:0 6px}.bars{gap:1px}}
+#scene h2{font-size:22px;margin:6px 0 10px}#prev:disabled{opacity:.45;cursor:default}#scene{line-height:1.65}#led .entry{padding:10px 0} 
+.nav-inner{grid-template-columns:repeat(5,minmax(0,1fr));max-width:660px}
+#trade{padding-top:30px}.rolebar{display:flex;align-items:center;gap:20px;margin:22px 0}.rolebar .segments{flex:1;max-width:530px}.rolebar button{font-size:16px}.rolebar [aria-pressed=true]{background:#ffefe5;box-shadow:inset 0 -3px #a52b1b}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;color:var(--muted);font-size:14px}.rail span{text-align:center;padding:8px 0;border-bottom:3px solid #dedbd8}.rail .at,.rail .past{border-color:#a52b1b}.rail .at{font-weight:700;color:#852519;background:#fff6f0}
+#trade .panel{padding:20px}.ex{line-height:1.65;margin:8px 0 12px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}.form label{min-width:0;font-size:14px;font-weight:600}.wide{grid-column:1/-1}.form select,.form input{display:block;width:100%;font-weight:400;line-height:1.4;font-family:inherit;font-size:16px;color:var(--ink);background:white;border:1px solid #95877e;min-height:46px;border-radius:8px;padding:8px;margin-top:5px}
+.trBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trBtns:empty{display:none}.trBtns button{padding:10px 14px;min-height:46px;font-size:15px;font-weight:600}.solid{background:#a52b1b;color:white;flex:1}.solid:hover{background:#832012}.plain,.sample button{border:1px solid #b8aca4;background:white}.sample button{font-size:14px;padding:8px 11px}.checks{font-size:14px;margin-top:12px}
+#trade table{border-collapse:collapse;width:100%;margin:12px 0;border-top:2px solid var(--ink)}#trade th,#trade td{text-align:right;padding:11px 6px;border-bottom:1px solid var(--line)}#trade th{font-size:14px}#trade th:first-child{text-align:left}.me{background:#fff6f0}.trail{padding:0;list-style:none;font-size:14px;margin:8px 0}.trail li{padding:10px 0;border-top:1px solid var(--line)}.trail small{white-space:nowrap}#trStatus:focus{outline:none}
+@media(max-width:800px){#trade{padding-top:18px}.rolebar{gap:10px;margin:14px 0}.rolebar .segments{max-width:none}.rolebar button{padding:0 4px;font-size:15px}#trade .panel{padding:16px}.rail span{padding:5px 0}.nav-btn{font-size:14px;padding:0}.nav-inner{gap:0}.nav-btn[aria-current]:before{display:none}.nav-btn[aria-current]{box-shadow:inset 0 -3px #a52b1b}}
+@media(max-width:480px){.rolebar{display:block}.rolebar>b{display:none}.rail .past{font-weight:600}.trBtns button{padding-inline:10px}.sample button{flex:1}.nav-btn{line-height:1.2}.rolebar .segments{gap:2px}.rolebar button{min-width:0}}
+#practice{max-width:680px;margin:12px auto}#practice h2{font-size:26px;letter-spacing:-.6px}#practice h3{font-size:20px;overflow-wrap:anywhere}#practice .rail{margin:14px 0 20px}#practice .work{border:1px solid var(--line);background:#fff;border-radius:10px;padding:22px;margin-bottom:16px}#practice label,#practice legend{display:block;margin:16px 0 6px;font-weight:600}#practice input:not([type=checkbox]),#practice select{background:white;padding:10px;border:1px solid #93867e;border-radius:8px;min-height:46px;width:100%;font:inherit;font-weight:400;color:inherit;margin-top:6px}#practice .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}#practice .fields label{min-width:0}#practice p{margin:10px 0;line-height:1.65}#practice .timer,#practice .outcome{background:#fff6f0;border-radius:10px;padding:14px 16px}#clock{font-size:30px;letter-spacing:1px}#practice .check{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}#practice input[type=checkbox]{width:22px;height:22px;accent-color:#a52b1b;flex:none}#practice fieldset{border:0;margin:14px 0;padding:0;min-width:0}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{font-size:14px;padding:6px 10px;background:#f9f7f6}.choices [aria-pressed=true],#sizeMode[aria-pressed=true]{background:#ffefe5;color:#25221e}.choices [aria-pressed=true]:before,#sizeMode[aria-pressed=true]:before{content:'✓ '}#practice summary{cursor:pointer;padding:12px 0;min-height:44px}#practice img{display:block;max-width:100%;max-height:200px;margin:12px auto}#flowError,.sampletag{color:#832012;font-weight:600}#flowError:empty{display:none}#practice .plain{padding:8px 12px}.evidence{width:100%;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.evidence summary{cursor:pointer;padding:10px 0}.evidence p{margin:4px 0}.evidence b{color:var(--ink)}#today.easy :is(button,label,small,.action-title,.action-label,.small,.evidence,p:not(.value),.record-count,.state-label,.weekly,.rail,legend,summary){font-size:18px}#today.easy aside{display:block}#today.easy aside section+section{border:0;padding:8px 0}#today.easy .action-controls{flex-wrap:wrap}#today.easy #practice .fields{display:block}#flowTitle:focus{outline:0}#practice input::placeholder{color:#59534e}
+@media(max-width:520px){#practice .work{padding:14px}#practice h2{font-size:23px}#practice .fields{gap:10px}#practice .trBtns button{flex:1 1 auto}#today{padding-top:16px}.action-controls{flex-wrap:wrap}}
+#mini{border-top:2px solid var(--ink);margin-top:24px;padding:18px 0;overflow-wrap:anywhere}#mini h2{font-size:19px}#mini p{margin:6px 0;color:var(--muted)}#mini button{font-size:16px}#quizBox{max-width:664px;margin:auto;overflow-wrap:anywhere;padding-bottom:32px}#quizBox h2{font-size:23px;line-height:1.45;margin:6px 0 18px;outline:none}.qPaper{background:white;padding:24px;border:1px solid var(--line);border-radius:10px;margin:12px 0}.qExamples{display:flex;flex-wrap:wrap;gap:8px}.qExamples button{font-size:14px;padding:8px 12px}.qPaper label{display:block;margin-top:20px;font-weight:600}.qPaper textarea,.qPaper input{font:inherit;background:#fefdfc;border:1px solid #83776e;color:var(--ink);width:100%;padding:12px;border-radius:8px;margin:6px 0;resize:vertical}.qPaper :is(textarea,input)::placeholder{color:#554e49}.qPaper p{margin:8px 0;line-height:1.65}.qSource,.qNote{background:#fff6f0;border-radius:10px;padding:16px}.qSource{font-weight:600;font-size:21px;text-align:center}.qAnswers{display:grid;gap:10px;margin:18px 0 10px}.qAnswers button{display:flex;gap:13px;align-items:center;text-align:left;padding:12px;border:1px solid #beb4ac;min-height:54px}.qAnswers b{color:var(--muted)}.qAnswers strong{font-size:14px;margin-left:auto;white-space:nowrap;color:#812314}.qAnswers [aria-pressed=true]{background:#ffefe5;border-color:#a52b1b}.qAnswers button:disabled{color:var(--ink);opacity:1}.qPaper .solid:disabled{background:#efedeb;color:#47403b;cursor:default}.qStats{background:#fff6f0;display:grid;grid-template-columns:repeat(3,1fr);border-radius:10px;padding:18px 0;text-align:center;font-size:14px}.qStats b{display:block;font-size:22px;margin-top:4px}.qHistory{border-left:2px solid #f1a58d;padding-left:12px;margin:12px 0}.qPaper summary{cursor:pointer;padding:15px 0;font-size:16px;border-bottom:1px solid var(--line)}#qError{color:#832012}#qSaved{overflow-wrap:anywhere}#today.easy #quizBox :is(input,textarea,p,div.qStats){font-size:18px}
+@media(max-width:520px){.qPaper{padding:16px}#quizBox h2{font-size:20px}.qExamples{gap:6px}.qExamples button{flex:auto;padding:6px 9px}.qAnswers button{gap:8px}.qStats b{font-size:20px}}
+
+.gTabs{display:flex;border-bottom:1px solid var(--line);margin-top:22px;gap:20px}.gTabs button{padding:8px 4px;font-weight:600;color:var(--muted);border-radius:0;border-bottom:3px solid transparent}.gTabs button[aria-pressed=true]{color:#822415;border-color:#a52b1b}.previous{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;border-top:1px solid #e5d5c9;padding-top:12px;margin-top:16px}.gBar{display:grid;width:100%;grid-template-columns:68px 1fr 80px;align-items:center;font-size:14px;text-align:left;padding:6px 8px;gap:6px}.gBar i{height:11px;border-radius:5px;background:#efe9e5;overflow:hidden}.gBar b{display:block;background:#ad3927;height:100%;border-radius:5px}.gBar strong{text-align:right}.gBar[aria-pressed=true]{background:#ffefe5}.gBar[aria-pressed=true] b{background:#752212}#gDetail{overflow-wrap:anywhere;scroll-margin-bottom:95px}#gDetail .entry p{margin-top:4px}#gDetail .feed{max-height:430px;overflow:auto}
+@media(max-width:570px){.gTabs{gap:0;justify-content:space-between;flex-wrap:wrap}.gTabs button{font-size:14px;padding-inline:2px}.gBar{grid-template-columns:62px 1fr 72px}}
+</style></head><body><header><div class="top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Family Value</div><div class="meta"><span>가상 기록</span><button id="reset" class="reset" aria-label="가상 기록 초기화">초기화</button></div></div></header>
+<main hidden id="today" tabindex="-1">
+<div class="split"><p class="date">12월 25일 금요일</p><button class="link" id="sizeMode" aria-pressed="false">큰 글씨</button></div><section id="practice" hidden></section><section id="quizBox" hidden></section><div id="listing">
+<div class="heading"><h1>오늘의 실천</h1><span class="record-count" id="record-count"></span></div>
+<div class="layout">
+<section class="actions" aria-label="나의 계획"><div id="action-list"></div><section id="mini"><h2>AI 미니 퀴즈 <span class="small">· 모의 체험</span></h2><p id="quizDesc"></p><button id="quizStart" class="link"></button></section></section>
+<aside aria-label="내 성장과 지갑">
+<section><h2>오늘의 성장</h2><p class="value" id="today-value"></p><div class="weekly"><span>이번 주</span><strong id="week-value"></strong></div><button data-go="growth">내 성장 보기 ›</button></section>
+<section><h2>사용 가능 FC</h2><p class="value" id="wallet-value"></p><button data-go="wallet">지갑 보기 ›</button></section>
+</aside></div>
+<p class="note">VP는 내 성장 기록이에요. 현금으로 바꿀 수 없고, 가족끼리 쓰는 FC와 따로 계산해요.</p></div>
+</main>
+<main class="dash" tabindex="-1" id="growth">
+<p class="date">2026년 12월 25일 기준</p>
+<div class="heading"><h1>내 성장</h1><div class="segments" role="group" aria-label="조회 기간"><button data-period="day">오늘</button><button data-period="week">이번 주</button><button data-period="month">이번 달</button></div></div>
+<div class="gTabs" role="group" aria-label="분석 항목"><button data-lens="0">학습량</button><button data-lens="1">이해도</button><button data-lens="2">재도전</button><button data-lens="3">생활 습관</button><button data-lens="4">VP 기록</button></div>
+<div id="insights"></div><div id="legacy" hidden><div class="board"><section><div class="panel">
+<div class="split"><h2 id="range"></h2><button class="link" id="toggle">VP 숨기기</button></div>
+<div aria-live="polite" id="metric"></div><div class="bars" id="bars" role="group" aria-label="기록 구간 선택"></div>
+<p class="small caption" id="chartHelp"></p></div>
+<p class="small foot">VP는 실천을 기록하는 단위예요. 쉬어간 날도 기록에 남고 FC는 그대로예요.</p></section>
+<section><div class="split sideTitle"><h2 id="detailTitle"></h2><button class="link" id="all">전체 보기</button></div>
+<div id="records" class="feed" aria-live="polite"></div><button class="link" data-go="today">오늘 기록하기 · 수정하기 ›</button></section></div></div><p class="small foot">12월 24일까지는 가상 예시예요. 25일은 오늘의 기록과 현재 퀴즈만 반영해요. 새 퀴즈를 만들면 이전 퀴즈는 사라져요.</p></main>
+<main hidden class="dash" tabindex="-1" id="wallet">
+<p class="date">자녀 A · 별도 지갑 예시</p><div class="heading"><h1>FC 지갑</h1><button data-go="trade" class="link">가족 거래 잔액 보기 ›</button><div role="group" class="segments" aria-label="가상 잔액 예시"><button data-sample="0">기본 잔액</button><button data-sample="10">10 FC 잠금 예시</button></div></div>
+<div class="board"><section><div class="panel"><h2>지금 쓸 수 있어요</h2><div id="balance" aria-live="polite"></div>
+<details id="why"><summary>잠금이란?</summary><p id="reason"></p></details></div>
+<h2 class="sub">현금으로 바꿀 수 있는 범위</h2>
+<div class="feed"><div class="entry split"><span>교환 기준</span><strong>1 FC = 100원</strong></div><div class="entry split"><span>이번 달 내 남은 한도</span><strong>100 FC</strong></div><div class="entry split"><span>현재 신청 가능 예시</span><strong id="estimate"></strong></div></div>
+<p class="small foot">가족이 합의한 뒤 신청할 수 있어요. 잠긴 FC는 제외해요. 이 화면에서는 실제 신청이나 지급이 이루어지지 않아요.</p></section>
+<section><div class="split sideTitle"><h2>내 거래 기록</h2><span id="count" class="small"></span></div>
+<div class="segments compact" role="group" aria-label="거래 필터"><button data-filter="all">전체</button><button data-filter="in">받은 FC</button><button data-filter="hold">잠금</button></div>
+<div class="feed" id="history" aria-live="polite"></div><p class="small foot">기록을 펼치면 사용 가능한 금액이 어떻게 바뀌었는지 볼 수 있어요.</p></section></div></main>
+<main hidden id="story" class="dash" tabindex="-1">
+<div class="heading"><h1>FC 순환</h1><select id="jump" aria-label="단계 선택" style="min-height:44px;font:inherit;color:inherit;background:white;border:1px solid #aaa;border-radius:8px;padding:6px;max-width:100%"></select></div>
+<p class="small compact">가족이 함께 보는 가상 예시예요. 개인 지갑과 연결되지 않아요.</p>
+<div class="board"><section><div class="panel" id="scene" aria-live="polite"></div>
+<div class="split compact"><button class="link" id="prev">‹ 이전 단계</button><button id="next" style="background:#a52b1b;color:white;padding:0 18px;font-weight:600">다음 단계 ›</button></div>
+<div id="led" aria-live="polite"></div><p class="small compact">막대 한 칸의 전체 길이는 40 FC예요. 진한 색은 사용 가능액, 모래색은 잠금액이에요.</p></section>
+<section><h2>부모님 교육 예산</h2><div class="feed" id="budget"></div><p class="small foot">가족끼리 주고받을 때는 총액이 같아요. 새로 발행하면 늘고, 현금 수령을 확인하면 줄어요.</p></section></div></main>
+<main hidden id="trade" class="dash" tabindex="-1"></main><nav class="bottom-nav" aria-label="주 메뉴"><div class="nav-inner">
+<button class="nav-btn" id="nav-today" data-go="today">오늘</button>
+<button class="nav-btn" aria-current="page" data-go="growth">내 성장</button>
+<button class="nav-btn" data-go="wallet">FC 지갑</button>
+<button class="nav-btn" data-go="trade">가족 거래</button>
+<button class="nav-btn" data-go="story">FC 순환</button></div></nav>
+<div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <div class="dialog-content">
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="dialog-message" id="dialog-message"></p>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </div>
+  </dialog>
+  <noscript><p style="text-align:center;padding:18px;font-size:15px">이 프로토타입을 체험하려면 브라우저의 JavaScript를 활성화해 주세요.</p></noscript>
+  <script>
+    'use strict';
+    (() => {
+      const definitions = Object.freeze([
+        Object.freeze({id:'study', title:'자기주도학습', detail:'60분', vp:15000}),
+        Object.freeze({id:'desk', title:'내 책상 정리', detail:'5분', vp:3000}),
+        Object.freeze({id:'meal', title:'먹은 그릇 치우기', detail:'식사 후', vp:2000})
+      ]);
+      const past=[[1,0],[3,1],[5,2],[7,0],[9,0],[11,1],[13,2],[15,0],[17,1],[18,2],[20,1],[21,0],[22,0],[23,1],[23,2],[24,1],[24,2],[21,1],[22,2]].map(([d,i])=>({d,...definitions[i],mode:'completed'}));
+      past.push({d:19,...definitions[0],mode:'rest'},{d:23,...definitions[0],mode:'rest'});
+      const sum=rows=>rows.reduce((n,r)=>n+(r.mode==='completed'?r.vp:0),0);
+      const previousWeek=sum(past.filter(r=>r.d>=21));
+      let held=0,period='week',picked=-1,hide=false,filter='all';
+      const el=id=>document.getElementById(id);
+      const wallet = Object.freeze({available:30});
+      const allowed = new Set(['pending', 'completed', 'rest']);
+      const state = new Map(definitions.map(a => [a.id,'pending']));
+      const root = document.getElementById('action-list');
+      const dialog = document.getElementById('dialog');
+      const dt = document.getElementById('dialog-title');
+      const dm = document.getElementById('dialog-message');
+      const da = document.getElementById('dialog-actions');
+      const announce = document.getElementById('announcement');
+      const toast = document.getElementById('toast');
+      const num = n => n.toLocaleString('ko-KR');
+      let toastTimer;
+      let returnTarget = null;
+      let focusAfterClose = null;
+
+      function notify(message) {
+        announce.textContent = '';
+        announce.textContent = message;
+        toast.textContent = message;
+        toast.classList.add('open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('open'), 2400);
+      }
+
+      function changeState(id, mode) {
+        if (!state.has(id) || !allowed.has(mode)) return false;
+        if (state.get(id) === mode) return false;
+        state.set(id, mode);
+        render();
+        return true;
+      }
+
+      function summary() {
+        const done = definitions.filter(a => state.get(a.id)==='completed');
+        const rests = definitions.filter(a => state.get(a.id)==='rest');
+        const total = done.reduce((sum,a) => sum+a.vp,0);
+        document.getElementById('today-value').innerHTML = num(total)+'<span class="unit">VP</span>';
+        document.getElementById('week-value').textContent = num(previousWeek+total)+' VP';
+        document.getElementById('wallet-value').innerHTML = num(wallet.available-held)+'<span class="unit">FC</span>';
+        const count = [];
+        if (done.length) count.push('실천 '+done.length+'개');
+        const partial=definitions.filter(a=>notes.has(a.id)&&state.get(a.id)==='pending').length;if(partial)count.push('진행 중 '+partial+'개');
+        if (rests.length) count.push('휴식 '+rests.length+'개');
+        document.getElementById('record-count').textContent = count.length ? count.join(' · ') : '기록 전';
+      }
+
+const notes=new Map(), practice=el('practice');
+let draft=null,started=null,stage=0,large=false;
+const actionOf=id=>definitions.find(a=>a.id===id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function blank(id){return {id,subject:'수학',goal:'',target:'',minutes:'',count:'',correct:'',memo:'',next:'',feel:'',checks:[false,false],photo:'',ms:0,source:'직접 입력',sample:false}}
+function release(url){if(url)URL.revokeObjectURL(url)}
+function discard(){if(draft&&draft.photo!==notes.get(draft.id)?.photo)release(draft.photo);draft=null;started=null;practice.innerHTML='';practice.hidden=true;el('listing').hidden=false}
+function clearNotes(){wipeQuiz();discard();notes.forEach(v=>release(v.photo));notes.clear();quizCaption();large=false;el('sizeMode').setAttribute('aria-pressed','false');el('today').classList.remove('easy')}
+function startPractice(id){
+ discard();const old=notes.get(id);draft=old?{...old,checks:[...old.checks]}:blank(id);
+ stage=old?2:0;practice.hidden=false;el('listing').hidden=true;if(id==='meal')stage=0;paint()
+}
+function seconds(){return Math.floor((draft.ms+(started===null?0:performance.now()-started))/1000)}
+function clock(){const s=seconds();return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function pause(){if(started!==null){draft.ms+=performance.now()-started;started=null}}
+setInterval(()=>{if(started!==null&&draft&&el('clock'))el('clock').textContent=clock()},500);
+function evidence(x){
+ if(x.id==='study')return x.subject+' · '+x.minutes+'분 · '+x.count+'개 풀이'+(x.correct!==''?' · '+x.correct+'개 정답':'')+' · '+x.source;
+ if(x.id==='desk')return '정리 기준 '+x.checks.filter(Boolean).length+'/2개 확인';
+ return '그릇을 정한 곳에 두었어요'
+}
+function complete(x){return x.id==='study'?Number(x.minutes)>=60:x.id==='desk'?x.checks.every(Boolean):true}
+function validInt(v,min,max){return /^\d+$/.test(String(v))&&+v>=min&&+v<=max}
+function issue(x){
+ if(x.id!=='study')return '';
+ if(!x.goal.trim()||!validInt(x.target,1,999))return '공부할 내용과 목표 수량을 1~999 사이의 정수로 적어 주세요.';
+ if(!validInt(x.minutes,1,1440))return '실제 공부한 시간을 분 단위로 입력해 주세요. 1~1,440분까지 기록할 수 있어요.';
+ if(!validInt(x.count,0,999))return '풀어 본 수를 0~999 사이의 정수로 입력해 주세요.';
+ if(x.correct!==''&&!validInt(x.correct,0,+x.count))return '맞힌 수는 풀어 본 수를 넘을 수 없어요.';
+ return ''
+}
+function savePractice(){
+ if(!draft||stage!==2||issue(draft))return;
+ const x=draft,id=x.id,ok=complete(x),old=notes.get(id);
+ if(old&&old.photo!==x.photo)release(old.photo);
+ notes.set(id,x);if(id==='study'){if(session?.page==='input'&&!session.text.trim())session.text=inputSeed();quizCaption()}state.set(id,ok?'completed':'pending');discard();render();focusCard(id);notify(ok?'실천을 저장했어요.':'여기까지 저장했어요. 나중에 이어갈 수 있어요.')
+}
+function drop(id,mode){
+ const old=notes.get(id);if(old)release(old.photo);notes.delete(id);if(id==='study')wipeQuiz();state.set(id,mode);discard();render();focusCard(id);
+ notify(mode==='rest'?'쉬어가기로 기록했어요.':'기록을 지웠어요.')
+}
+function field(key,title,type='text',hint=''){
+ return '<label>'+title+'<input data-field="'+key+'" type="'+type+'" '+(type==='number'?'min="0" step="1" inputmode="numeric"':'maxlength="100"')+' placeholder="'+hint+'" value="'+esc(draft[key])+'"></label>'
+}
+function pc(code,label,cls='plain'){return '<button type="button" data-pc="'+code+'" class="'+cls+'">'+label+'</button>'}
+function paint(){
+ const x=draft,a=actionOf(x.id),study=x.id==='study',desk=x.id==='desk',old=notes.has(x.id);
+ const labels=study?['목표','학습 기록','자기 점검']:desk?['정리 기준','자기 점검']:['자기 확인'];
+ let body='',buttons='',idx=labels.length===1?0:desk?(stage===2?1:0):stage;
+ if(study&&stage===0){
+ body='<h3>오늘 무엇을 공부할까요?</h3><div class="fields"><label>과목<select data-field="subject">'+['수학','영어','국어','과학','사회','기타'].map(v=>'<option '+(x.subject===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+field('target','목표 수량 (개)','number','15')+'</div>'+field('goal','공부할 내용','text','예: 일차함수 문제 풀기')+'<p class="small">60분 실천 기준이에요. 시간은 직접 적거나 타이머로 잴 수 있어요.</p>';
+ buttons=pc('sample','60분 학습 예시')+pc('begin','학습 기록으로','solid')
+ }else if(study&&stage===1){
+ body='<h3>'+esc(x.subject)+' · '+esc(x.goal)+'</h3><p>목표 '+esc(x.target)+'개</p><div class="timer"><b id="clock">'+clock()+'</b><div class="trBtns">'+pc('tick',started===null?(x.ms?'계속':'시작'):'잠시 멈춤')+pc('use','측정 시간 적용')+'</div></div>'+field('minutes','실제 공부 시간 (분)','number','직접 입력 가능')+'<div class="fields">'+field('count','풀어 본 수 (개)','number','0')+field('correct','맞힌 수 (선택)','number','생략 가능')+'</div><p class="small">타이머만으로는 실천이 저장되지 않아요. 정답 수는 VP와 무관해요.</p>';
+ buttons=pc('back','목표 수정')+pc('review','자기 점검으로','solid')
+ }else if(desk&&stage===0){
+ body='<h3>5분 동안 책상을 정리해 볼까요?</h3><p>끝낸 일만 표시해요.</p>'+['책과 필기구를 제자리에 뒀어요.','바로 공부할 자리를 비웠어요.'].map((v,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(x.checks[i]?'checked':'')+'>'+v+'</label>').join('');
+ buttons=pc('review','자기 점검으로','solid')
+ }else if(!study&&!desk){
+ body='<h3>먹은 그릇을 정한 곳에 두었나요?</h3><p>내가 사용한 그릇만 확인해요. 사진은 필요 없어요.</p>';
+ buttons=pc('meal','네, 치웠어요 · 2,000 VP','solid')
+ }else{
+ const ok=complete(x),retry=study&&x.correct!==''?Number(x.count)-Number(x.correct):null;
+ body='<h3>'+esc(evidence(x))+'</h3><p class="small">'+(study?'목표 '+esc(x.target)+'개'+(retry===null?'':' · 다시 볼 문제 '+retry+'개'):'두 가지 기준을 모두 확인하면 완료돼요.')+'</p><fieldset><legend>어땠나요? (선택)</legend><div class="choices">'+['혼자 해냈어요','더 연습할래요','도움이 필요해요'].map(v=>'<button data-feel="'+v+'" aria-pressed="'+(x.feel===v)+'">'+v+'</button>').join('')+'</div></fieldset>'+field('memo',study?'배운 점 한 줄 (선택)':'달라진 점 (선택)','text',study?'기울기의 뜻을 알았어요':'공책을 찾기 쉬워졌어요')+field('next','다음에 해 볼 일 (선택)','text',study?'다시 볼 문제 한 개 풀기':'정리할 물건부터 모으기')+
+ (x.next?'':pc('suggest','다음 실천 예시 넣기','link'))+'<details '+(x.photo?'open':'')+'><summary>사진 한 장 (선택)</summary><p>얼굴, 이름, 학교가 나오지 않는 사진만 골라요. 이 페이지에서만 미리 보고 외부로 보내지 않아요.</p><input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">'+(x.photo?'<img alt="선택한 실천 사진" src="'+esc(x.photo)+'">'+pc('removePhoto','사진 지우기'):'')+'</details>'+
+ '<p class="outcome">'+(ok?'저장 후 이 활동의 성장 기록은 '+num(a.vp)+' VP예요.':'진행 중으로 저장해요. '+(study?'합계 60분':'정리 기준 두 가지')+'을 채우면 '+num(a.vp)+' VP가 반영돼요.')+'</p>';
+ buttons=pc('back','내용 수정')+pc('save',ok?'실천 저장':'여기까지 저장','solid')
+ }
+ practice.innerHTML='<div class="split"><h2 tabindex="-1" id="flowTitle">'+a.title+'</h2>'+pc('close','목록으로','link')+'</div><div class="rail" style="grid-template-columns:repeat('+labels.length+',1fr)">'+labels.map((v,i)=>'<span class="'+(idx===i?'at':idx>i?'past':'')+'">'+v+'</span>').join('')+'</div><section class="work">'+(x.sample?'<p class="sampletag">가상 학습 예시 · 수정 가능</p>':'')+body+'<p id="flowError" role="alert"></p><div class="trBtns">'+buttons+'</div><div class="split">'+pc('rest','쉬어가기','link')+(old||state.get(x.id)==='rest'?pc('erase','기록 지우기','link'):'')+'</div></section><p class="small">이 기기에서만 보는 가상 기록이에요. 새로고침하면 지워져요. 목록으로 나가면 저장하지 않은 내용은 사라져요.</p>';
+ el('flowTitle').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function flowError(text){el('flowError').textContent=text;el('flowError').scrollIntoView({block:'nearest'})}
+practice.addEventListener('input',e=>{
+ const input=e.target,k=input.dataset.field;if(!draft||!k)return;
+ draft[k]=input.value;if(k==='minutes')draft.source='직접 입력';
+});
+practice.addEventListener('change',e=>{
+ const input=e.target;if(!draft)return;
+ if(input.dataset.field==='subject')draft.subject=input.value;
+ if(input.dataset.check!==undefined)draft.checks[+input.dataset.check]=input.checked;
+ if(input.id==='photoFile'){
+ const f=input.files[0];if(!f)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880){input.value='';return flowError('5 MB 이하의 JPG, PNG, WebP를 선택해 주세요.')}
+ if(draft.photo!==notes.get(draft.id)?.photo)release(draft.photo);
+ draft.photo=URL.createObjectURL(f);paint()
+ }
+});
+practice.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!draft)return;
+ const op=b.dataset.pc,x=draft,id=x.id;
+ if(b.dataset.feel){x.feel=x.feel===b.dataset.feel?'':b.dataset.feel;practice.querySelectorAll('[data-feel]').forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.feel===x.feel)));return}
+ if(op==='close'){discard();focusCard(id);return}
+ if(op==='sample'){Object.assign(x,{subject:'수학',goal:'일차함수 y=2x+3',target:'15',minutes:'60',count:'15',correct:'12',source:'가상 예시',sample:true});stage=1}
+ if(op==='begin'){if(!x.goal.trim()||!validInt(x.target,1,999))return flowError('공부할 내용과 목표 수량 1~999개를 적어 주세요.');stage=1}
+ if(op==='tick'){if(started===null)started=performance.now();else pause();b.textContent=started===null?'계속':'잠시 멈춤';return}
+ if(op==='use'){pause();x.minutes=String(Math.floor(seconds()/60));x.source='타이머';paint();if(x.minutes==='0')flowError('아직 1분이 지나지 않았어요. 계속 측정하거나 직접 적어 주세요.');return}
+ if(op==='back'){pause();stage=id==='desk'?0:stage-1}
+ if(op==='review'){if(id==='desk'&&!x.checks.some(Boolean))return flowError('끝낸 일이 있으면 표시해 주세요. 오늘은 쉬어가도 괜찮아요.');if(started!==null)return flowError('타이머를 멈추거나 측정 시간을 적용해 주세요.');if(issue(x))return flowError(issue(x));stage=2}
+ if(op==='suggest'){x.next=id==='desk'?'공부를 마치면 공책부터 제자리에 놓기':x.correct!==''&&+x.count>+x.correct?'다시 볼 문제 중 한 개를 혼자 풀어 보기':'배운 내용을 한 문장으로 설명하기';paint();return}
+ if(op==='removePhoto'){if(x.photo!==notes.get(id)?.photo)release(x.photo);x.photo=''}
+ if(op==='meal'&&id==='meal')stage=2;if(op==='meal'||op==='save'){savePractice();return}
+ if(op==='rest'||op==='erase'){openModal(op==='rest'?'쉬어가기로 바꿀까요?':'이 기록을 지울까요?','이 활동의 기록과 사진'+(id==='study'?' 및 퀴즈 기록':'')+'을 지우고 오늘의 VP를 다시 계산해요. FC는 그대로예요.',[makeButton('돌아가기','secondary',closeModal),makeButton('확인','primary',()=>{closeModal();drop(id,op==='rest'?'rest':'pending')})],b);return}
+ paint()
+});
+el('sizeMode').onclick=()=>{large=!large;el('today').classList.toggle('easy',large);el('sizeMode').setAttribute('aria-pressed',String(large))};
+
+      function render() {
+        root.replaceChildren();
+        definitions.forEach(a => {
+          const mode = state.get(a.id);
+          const card = document.createElement('article');
+          card.className = 'action';
+          card.dataset.id = a.id;
+          card.dataset.state = mode;
+          card.setAttribute('aria-labelledby', 'action-'+a.id);
+          const points=mode==='rest'?'': ' · '+(mode==='completed'?'+':'목표 ')+num(a.vp)+' VP';
+          card.innerHTML='<div class="action-info"><h3 class="action-title" id="action-'+a.id+'">'+a.title+'</h3><p class="action-label">'+a.detail+points+'</p></div>';
+          const controls = document.createElement('div');
+          controls.className = 'action-controls';
+          if (mode==='pending'&&!notes.has(a.id)) {
+            const complete = document.createElement('button');
+            complete.type='button'; complete.className='btn primary'; complete.dataset.action='complete';
+            complete.textContent=({study:'학습 시작',desk:'정리 점검',meal:'확인'})[a.id]; complete.setAttribute('aria-label',a.title+' '+complete.textContent);
+            complete.addEventListener('click', () => {
+              startPractice(a.id);
+            });
+            const rest = document.createElement('button');
+            rest.type='button'; rest.className='btn secondary'; rest.dataset.action='rest';
+            rest.textContent='쉬어가기'; rest.setAttribute('aria-label',a.title+' 쉬어가기');
+            rest.addEventListener('click', () => {
+              if (changeState(a.id,'rest')) notify('오늘은 쉬어가기로 기록했어요.');
+              focusCard(a.id);
+            });
+            controls.append(complete,rest);
+          } else {
+            const row = document.createElement('div'); row.className='state-row';
+            const label=document.createElement('div'); label.className='state-label'+(mode==='rest'?' rest':'');
+            label.innerHTML = mode==='pending'?'진행 중':mode==='completed' ? '<span class="state-icon" aria-hidden="true">✓</span><span>실천 완료</span>' : '<span class="state-icon" aria-hidden="true">Ⅱ</span><span>쉬어감</span>';
+            const edit=document.createElement('button'); edit.type='button'; edit.className='edit-btn'; edit.dataset.action='edit';
+            edit.textContent=mode==='pending'?'이어가기':'기록 수정'; edit.setAttribute('aria-label',a.title+' '+edit.textContent); edit.addEventListener('click',()=>startPractice(a.id));
+            row.append(label,edit); controls.append(row);
+          }
+          card.append(controls);
+          const x=notes.get(a.id);
+          if(x){
+            const detail=document.createElement('details');detail.className='evidence';
+            detail.innerHTML='<summary>'+esc(evidence(x))+(x.photo?' · 사진 1장':'')+'</summary>'+
+              [['목표',x.goal],['자기 점검',x.feel],['나의 한 줄',x.memo],['다음 실천',x.next]].filter(r=>r[1]).map(([k,v])=>'<p><b>'+k+'</b> '+esc(v)+'</p>').join('')+'<p>내가 확인한 기록 · 현재 탭에서만 표시</p>';
+            card.append(detail);
+            if(a.id==='study'){const qButton=makeButton(session?.page==='result'?'퀴즈 결과 보기':'학습 확인하기 ›','link',enterQuiz);card.append(qButton)}
+          }
+          root.append(card);
+        });
+        summary();
+      }
+
+      function focusCard(id) {
+        const button = root.querySelector('[data-id="'+id+'"] button');
+        if (button) button.focus({preventScroll:true});
+      }
+      function makeButton(text, kind, onClick) {
+        const b = document.createElement('button'); b.type='button'; b.className='btn '+kind;
+        b.textContent=text; b.addEventListener('click',onClick); return b;
+      }
+      function openModal(title, message, buttons, opener) {
+        returnTarget=opener||document.activeElement; focusAfterClose=null;
+        dt.textContent=title; dm.textContent=message; da.replaceChildren(...buttons);
+        dialog.showModal();
+        da.querySelector('button')?.focus();
+      }
+      function closeModal() { if(dialog.open) dialog.close(); }
+      dialog.addEventListener('close', () => {
+        if (focusAfterClose) focusCard(focusAfterClose);
+        else if (returnTarget && returnTarget.isConnected) returnTarget.focus({preventScroll:true});
+        returnTarget=null; focusAfterClose=null;
+      });
+      document.getElementById('reset').addEventListener('click', e => {
+        const reset=makeButton('기록 초기화','primary',()=>{
+          definitions.forEach(a=>state.set(a.id,'pending')); clearNotes();tradeReset();step=6;drawStory();held=0;period='week';picked=-1;segment=-1;lens=0;showPrevious=true;filter='all';hide=false;el('why').open=false;render();growth();purse();
+          closeModal(); notify('가상 기록을 초기화했어요.');
+        });
+        reset.id='confirm-reset';
+        openModal('프로토타입 초기화','퀴즈와 복습 메모, 거래 연습, 오늘 기록과 지갑 예시, 조회 설정을 처음 상태로 되돌려요. 실제 기록이나 돈이 변경되지 않아요.',[
+          reset,makeButton('취소','secondary',closeModal)
+        ],e.currentTarget);
+      });
+      function press(key,value){
+        document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));
+      }
+      function bind(key,fn){
+        document.querySelectorAll('[data-'+key+']').forEach(b=>b.addEventListener('click',()=>fn(b.dataset[key],b)));
+      }
+let lens=0,segment=-1,showPrevious=true;
+
+const examples=[
+ [1,'수학',10,1,[2,0,1]],[7,'영어',12,1,[2,1,0]],[9,'과학',8,2,[1,1,0]],[15,'수학',12,1,[2,1,1]],[21,'수학',15,2,[2,0,1]],[22,'영어',18,2,[1,1,2]]
+];
+function graphSource(){
+ const data=past.filter(x=>x.id!=='study').map(x=>({d:x.d,kind:'habit',task:x.id,mode:x.mode}));
+ function study(d,subject,count,minutes=60){data.push({d,kind:'study',subject,count,minutes})}
+ function test(d,name,h){data.push({d,kind:'quiz',name,h})}
+ for(const [d,subject,count,,arr] of examples){
+ study(d,subject,count);const tags={수학:['기울기','y절편','값 대입'],영어:['observe','compare','predict'],과학:['증발','응결','융해']}[subject];
+ arr.forEach((v,i)=>test(d,tags[i],[[false],[true],[false,true]][v]))
+ }
+ // Negative date indexes are November days minus 30.
+ for(const day of [2,5,10,14,17,21,25]){
+ study(day-30,'수학',10,60);test(day-30,'계산 연습',[true]);test(day-30,'식 읽기',day%2?[false,true]:[false]);test(day-30,'값 대입',[true]);
+ data.push({d:day-30,kind:'habit',task:'desk',mode:day===10?'rest':'completed'});
+ }
+ for(const task of ['study','desk','meal']){
+ const n=notes.get(task),mode=state.get(task);
+ if(task==='study'){if(n)study(25,n.subject,+n.count,+n.minutes)}
+ else if(n||mode==='rest')data.push({d:25,kind:'habit',task,mode:mode==='pending'?'partial':mode})
+ }
+ if(session)session.history.forEach(h=>{if(h.length)test(25,h[0].tag,h.map(r=>r.ok))});
+ return data
+}
+function roll(data,lo,hi){
+ const list=data.filter(x=>x.d>=lo&&x.d<=hi),studies=list.filter(x=>x.kind==='study'),quiz=list.filter(x=>x.kind==='quiz'),habits=list.filter(x=>x.kind==='habit');
+ const missed=quiz.filter(x=>!x.h[0]),fixed=missed.filter(x=>x.h.at(-1)),attempted=missed.filter(x=>x.h.length>1);
+ const accuracy=n=>quiz.length?Math.round(n*100/quiz.length):null;
+ const hits=quiz.length-missed.length;
+ return {studies,quiz,habits,missed,fixed,attempted,hits,firstPct:accuracy(hits),pct:accuracy(hits+fixed.length),trials:missed.reduce((n,x)=>n+x.h.length-1,0),mins:studies.reduce((n,x)=>n+x.minutes,0),volume:studies.reduce((n,x)=>n+x.count,0),days:new Set(studies.map(x=>x.d)).size,completed:habits.filter(x=>x.mode==='completed').length,rest:habits.filter(x=>x.mode==='rest').length,partial:habits.filter(x=>x.mode==='partial').length}
+}
+function analytics(){
+ const source=graphSource(),r={day:[25,25,24,24],week:[21,25,14,18],month:[1,25,-29,-5]}[period];
+ const [lo,hi,pl,ph]=r,now=roll(source,lo,hi),prev=roll(source,pl,ph);
+ const groups=period==='month'?[[1,6],[7,13],[14,20],[21,25]]:Array.from({length:hi-lo+1},(_,i)=>[lo+i,lo+i]);
+ const date=n=>n<=0?'11/'+(30+n):'12/'+n;
+ const span=(a,b)=>date(a)+(a===b?'':'–'+date(b));
+ const unit=['분','%','개','회'][lens],metric=z=>[z.studies.length?z.mins:null,z.pct,z.missed.length?z.fixed.length:null,z.habits.length?z.completed:null][lens];
+ const fmt=v=>v===null?'기록 없음':num(v)+unit;
+ const delta=(v,b)=>v==null||b==null?'비교 자료 부족':v===b?'같음':(v>b?'+':'−')+Math.abs(v-b)+(lens===1?'%p':unit);
+ const row=(key,val)=>'<div class="split entry"><span>'+key+'</span><strong>'+val+'</strong></div>';
+ const extra=z=>[
+ [z.days+'일 · '+z.volume+'개 풀이','학습을 저장한 시간만 더했어요.'],
+ ['첫 도전 '+z.hits+'/'+z.quiz.length+' → 현재 '+(z.hits+z.fixed.length)+'/'+z.quiz.length,'퀴즈에 답한 문항만 계산해요.'],
+ ['첫 오답 '+z.missed.length+'개 중 '+z.fixed.length+'개 해결','재도전 '+z.trials+'회 · 남은 복습 '+(z.missed.length-z.fixed.length)+'개'],
+ ['진행 중 '+z.partial+'회 · 휴식 '+z.rest+'회','책상 정리와 그릇 치우기 기록만 집계해요.']
+ ][lens];
+ const container=el('insights');
+ el('legacy').hidden=lens!==4;container.hidden=lens===4;
+ press('lens',lens);if(lens===4)return;
+ const title=['공부한 시간','최근 답이 맞은 비율','다시 풀어 해결한 문제','생활 습관 실천'][lens];
+ const values=groups.map(([a,b])=>metric(roll(source,a,b)));
+ const max=lens===1?100:Math.max(1,...values);
+ const a=segment<0?lo:groups[segment][0],b=segment<0?hi:groups[segment][1],detail=roll(source,a,b);
+ let list='';
+ if(lens===0){
+ for(const subject of new Set(detail.studies.map(x=>x.subject))){
+ const items=detail.studies.filter(x=>x.subject===subject);
+ list+=row(esc(subject),items.reduce((n,x)=>n+x.minutes,0)+'분 · '+items.reduce((n,x)=>n+x.count,0)+'개')
+ }
+ }else if(lens===3){
+ for(const task of ['desk','meal']){
+ const entries=detail.habits.filter(x=>x.task===task);
+ if(entries.length)list+='<div class="entry"><b>'+actionOf(task).title+'</b><p class="small">'+entries.map(x=>date(x.d)+' '+({completed:'실천',partial:'진행 중',rest:'휴식'}[x.mode])).join(' · ')+'</p></div>'
+ }
+ }else{
+ for(const x of [...(lens===1?detail.quiz:detail.missed)].reverse()){
+ list+='<div class="entry"><b>'+esc(x.name)+'</b><p class="small">'+date(x.d)+' · '+x.h.map(ok=>ok?'정답':'오답').join(' → ')+'</p></div>'
+ }
+ }
+ const hasQuiz=session&&session.history.some(h=>h.length);
+ const action=lens===0?'학습 기록 열기':lens===3?'오늘의 습관 보기':hasQuiz?'내 퀴즈 이어 보기':'미니 퀴즈 풀기';
+ const v=metric(now),old=metric(prev);
+ const compareLine=[prev.days+'일 · '+prev.volume+'개 풀이',prev.quiz.length?'첫 도전 '+prev.hits+'/'+prev.quiz.length+' → 현재 '+(prev.hits+prev.fixed.length)+'/'+prev.quiz.length:'',prev.missed.length?'첫 오답 '+prev.missed.length+'개 · 재도전 '+prev.trials+'회':'','진행 중 '+prev.partial+'회 · 휴식 '+prev.rest+'회'][lens];
+ const improvement=lens===1&&now.quiz.length?'<p class="small compact">첫 도전 '+now.firstPct+'% → 현재 '+now.pct+'% · '+(now.pct-now.firstPct)+'%p 개선</p>':'';
+
+ container.innerHTML='<div class="board"><section><div class="panel"><div class="split"><h2>'+title+'</h2><span class="small">'+span(lo,hi)+'</span></div><div class="big">'+(lens===2&&!now.missed.length&&now.quiz.length?'첫 오답 없음':fmt(v))+'</div><p>'+extra(now)[0]+'</p>'+improvement+'<p class="small compact">'+extra(now)[1]+'</p>'+
+ (showPrevious?'<div class="previous"><span>'+span(pl,ph)+' · '+(lens===2&&prev.quiz.length&&!prev.missed.length?'첫 오답 없음':fmt(old))+'</span><b>'+delta(v,old)+'</b></div><p class="small">'+compareLine+'</p>':'')+'</div>'+
+ '<div class="split foot"><h2>기간별 기록</h2><button id="compare" class="link" aria-pressed="'+showPrevious+'">'+(showPrevious?'이전 기간 숨기기':'이전 기간 비교')+'</button></div>'+
+ groups.map(([s,e],i)=>'<button class="gBar" data-bin="'+i+'" aria-pressed="'+(segment===i)+'"><span>'+(s===e?date(s):s+'~'+e+'일')+'</span><i><b style="width:'+100*(values[i]||0)/max+'%"></b></i><strong>'+(values[i]===null?'—':fmt(values[i]))+'</strong></button>').join('')+
+ '<p class="small compact">막대를 누르면 해당 기간의 상세 기록이 열려요. — 는 '+(lens===2?'첫 오답이 없거나 답한 기록이 없는':'기록이 없는')+' 구간이에요.</p></section>'+
+ '<section id="gDetail"><div class="split sideTitle"><h2>'+span(a,b)+' 상세</h2>'+(segment>=0?'<button class="link" id="whole">전체 보기</button>':'')+'</div><div class="feed">'+(list||'<p class="blank">'+(lens===2&&detail.quiz.length?'처음부터 모두 맞혔어요.':'이 기간에 남긴 기록이 없어요.')+'</p>')+'</div>'+
+ (lens===2&&session?.saved&&b===25?'<p class="qNote">다음 복습 · '+esc(session.saved)+'</p>':'')+
+ '<button id="gAction" class="link">'+action+' ›</button></section></div>';
+ bind('bin',(value)=>{segment=segment===+value?-1:+value;analytics();document.querySelector('[data-bin="'+value+'"]').focus({preventScroll:true});if(window.innerWidth<801)el('gDetail').scrollIntoView({block:'start'})});
+ el('compare').onclick=()=>{showPrevious=!showPrevious;analytics();el('compare').focus({preventScroll:true})};
+ if(segment>=0)el('whole').onclick=()=>{segment=-1;analytics();document.querySelector('[data-lens="'+lens+'"]').focus()};
+ el('gAction').onclick=()=>{go('today');if(draft){notify('작성하던 실천을 먼저 저장하거나 목록으로 돌아가세요.');return}if(lens===1||lens===2)enterQuiz();else {leaveQuiz();if(lens===0)startPractice('study');else focusCard('desk')}}
+}
+bind('lens',v=>{lens=+v;segment=-1;growth()});
+
+      function growth(){
+        analytics();
+        press('period',period);
+        const rows=past.concat(definitions.map(a=>({...a,detail:notes.has(a.id)?evidence(notes.get(a.id)):state.get(a.id)==='rest'?'휴식':a.detail,d:25,mode:state.get(a.id)})).filter(r=>r.mode!=='pending')).sort((a,b)=>b.d-a.d);
+        const days=['월','화','수','목','금','토','일'];
+        const groups=period==='week'?days.map((l,i)=>[21+i,21+i,l]):period==='month'?[[1,6,'1~6'],[7,13,'7~13'],[14,20,'14~20'],[21,25,'21~25']]:[[25,25,'오늘']];
+        const within=g=>rows.filter(r=>r.d>=g[0]&&r.d<=g[1]);
+        const list=rows.filter(r=>r.d>=groups[0][0]);
+        const done=a=>a.filter(r=>r.mode==='completed').length;
+        const value=a=>hide?done(a):sum(a);
+        const label=a=>num(value(a))+(hide?'회':' VP');
+        el('range').textContent={day:'12월 25일',week:'12월 21일 ~ 25일',month:'12월 1일 ~ 25일'}[period];
+        el('toggle').textContent=hide?'VP 보이기':'VP 숨기기';
+        el('toggle').setAttribute('aria-pressed',String(hide));
+        el('metric').innerHTML='<div class="big">'+label(list)+'</div><p class="small">'+(hide?'실천 횟수':'실천 '+done(list)+'회')+' · 휴식 '+(list.length-done(list))+'회</p>';
+        const peak=Math.max(1,...groups.map(g=>value(within(g))));
+        el('bars').hidden=period==='day';
+        el('bars').innerHTML=groups.map((g,i)=>{
+          const future=g[0]>25,a=within(g),info=g[0]+'일'+(g[1]===g[0]?'':'부터 '+g[1]+'일까지')+' · '+(future?'예정':label(a));
+          return '<button data-pick="'+i+'" title="'+info+'" aria-label="'+info+'" aria-pressed="'+(picked===i)+'" '+(future?'disabled':'')+'><i><b style="height:'+100*value(a)/peak+'%"></b></i>'+g[2]+'</button>';
+        }).join('');
+        const selected=picked<0?list:within(groups[picked]);
+        el('chartHelp').hidden=period==='day';
+        el('chartHelp').textContent=picked<0?'막대를 누르면 해당 기간의 기록이 보여요.':groups[picked][2]+(period==='week'?'요일':'일')+' · '+label(selected)+' · 휴식 '+(selected.length-done(selected))+'회';
+        el('detailTitle').textContent=picked<0?'실천과 휴식':'12월 '+groups[picked][0]+(groups[picked][1]===groups[picked][0]?'':'~'+groups[picked][1])+'일 기록';
+        el('all').hidden=picked<0;
+        el('records').innerHTML=selected.map(r=>'<div class="entry split"><div>'+r.title+'<small>12월 '+r.d+'일 · '+esc(r.detail)+'</small></div><strong>'+(r.mode==='rest'?'쉬어감':hide?'실천 완료':'+'+num(r.vp)+' VP')+'</strong></div>').join('')||'<p class="blank">아직 남긴 기록이 없어요.</p>';
+        bind('pick',(v,b)=>{picked=picked===+v?-1:+v;growth();document.querySelector('[data-pick="'+v+'"]').focus({preventScroll:true})});
+      }
+      function purse(){
+        press('sample',held);press('filter',filter);
+        const total=wallet.available,free=total-held,cap=Math.min(free,100,300);
+        el('balance').innerHTML='<div class="big">'+free+' <span>FC</span></div><div class="balance" aria-hidden="true"><i style="width:'+100*free/total+'%"></i></div><div class="split"><span>잠금 중 <strong>'+held+' FC</strong></span><span>총 <strong>'+total+' FC</strong></span></div>';
+        el('reason').textContent=held?'가족 간 교환을 위해 10 FC를 잠시 따로 두었어요. 아직 상대에게 넘어가지 않아 총액은 30 FC예요.':'거래가 끝날 때까지 약속한 FC를 따로 두는 거예요. 지금은 잠긴 금액이 없어요.';
+        el('estimate').textContent=cap+' FC · '+num(cap*100)+'원';
+        const entries=[['in','12월 1일 · 체험 지급','+30 FC','가족 경제 연습용으로 받았어요. 사용 가능 0 → 30 FC.']];
+        if(held)entries.unshift(['hold','12월 25일 · 교환 잠금','10 FC 잠금','가족 교환을 기다리고 있어요. 사용 가능 30 → 20 FC. 총액은 그대로예요.']);
+        const shown=entries.filter(e=>filter==='all'||filter===e[0]);
+        el('history').innerHTML=shown.map(e=>'<details class="entry"><summary><span class="split"><span>'+e[1]+'</span><strong>'+e[2]+' ⌄</strong></span></summary><p>'+e[3]+'</p></details>').join('')||'<p class="blank">잠긴 FC가 없어요.</p>';
+        el('count').textContent=shown.length+'건';summary();
+      }
+      function go(view){
+        if(view!=='today'&&draft&&started!==null){pause();paint();notify('타이머를 잠시 멈췄어요.')} 
+        for(const id of ['today','growth','wallet','story','trade'])el(id).hidden=id!==view;
+        document.querySelectorAll('.nav-btn').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+        if(view==='growth')growth();if(view==='wallet')purse();
+        document.title='Family Value — '+el(view).querySelector('h1').textContent;
+        toast.classList.remove('open');window.scrollTo(0,0);el(view).focus({preventScroll:true});
+      }
+const scenes=[
+['교육 예산 정하기','부모님이 30,000원을 경제 연습용으로 정했어요. 아직 발행한 FC는 없어요.',[0,0,0]],
+['각자 30 FC 받기','세 명에게 총 90 FC를 발행해요. 1 FC당 100원씩 9,000원을 준비금으로 남겨요.',[30,30,30]],
+['책장 정리 부탁하기','가온이가 다온이에게 책장 정리를 도와주면 10 FC를 주겠다고 제안해요. 거절해도 잔액은 그대로예요.',[30,30,30]],
+['가온의 10 FC 잠금','다온이가 수락하고 부모님이 검토했어요. 가온이가 최종 확인하면 10 FC를 잠시 따로 둬요.',[30,30,30],[10,0,0]],
+['책장 정리 완료','두 사람이 완료를 확인했어요. 가온의 10 FC가 다온에게 이동해요.',[20,40,30]],
+['20 FC를 현금으로 교환','부모님과 합의한 가온이가 2,000원을 받고 수령을 확인했어요. 교환한 20 FC가 지갑에서 빠져요.',[0,40,30]],
+['아빠의 책 정리 제안','“가족 도서를 분류해 줄래? 마치면 15 FC를 줄게.” 참여는 자유예요. 지금은 잔액이 바뀌지 않아요.',[0,40,30]],
+['가온이 15 FC 받기','가온이가 참여를 선택하고 책을 정리했어요. 부모님이 완료와 예산을 확인하고 1,500원을 준비금으로 배정해 15 FC를 새로 발행해요.',[15,40,30]],
+['라온의 그림 수업 요청','“그림 그리기 알려줄래? 5 FC 줄게.” 가온이는 자유롭게 결정할 수 있어요. 아직 돈은 이동하지 않아요.',[15,40,30]],
+['라온의 5 FC 잠금','가온이가 수락하고 부모님이 검토한 뒤 라온가 최종 확인했어요. 라온의 30 FC 중 지금 쓸 수 있는 금액은 25 FC예요.',[15,40,30],[0,0,5]],
+['그림 수업 완료','두 사람이 수업 완료를 확인했어요. 라온의 5 FC가 가온에게 이동해요. 가온은 책 정리 15 FC와 그림 수업 5 FC로 다시 20 FC를 모았어요.',[20,40,25]]
+];
+function snapshot(i){
+ const [title,body,amount,lock=[0,0,0]]=scenes[i],prior=scenes[Math.max(0,i-1)][2];
+ const total=amount.reduce((a,b)=>a+b,0),paid=i>=5?2000:0,reserve=total*100,free=30000-paid-reserve;
+ return {title,body,amount,lock,total,paid,reserve,free,issued:total+paid/100,available:amount.map((n,j)=>n-lock[j]),delta:amount.map((n,j)=>n-prior[j])};
+}
+let step=6;
+function drawStory(){
+ const s=snapshot(step);
+ el('scene').innerHTML='<p class="small">'+(step+1)+' / 11 단계</p><h2>'+s.title+'</h2><p>'+s.body+'</p>';
+ el('led').innerHTML=['가온','다온','라온'].map((name,j)=>{
+ const n=s.amount[j],d=s.delta[j],locked=s.lock[j];
+ return '<div class="entry"><div class="split"><b>'+name+'</b><span>'+(d?'<strong style="color:var(--blue)">'+(d>0?'+':'')+d+' FC　</strong>':'')+'<b>'+n+' FC</b></span></div><div class="balance" style="margin:8px 0;background:#ece9e6"><i style="width:'+s.available[j]*2.5+'%"></i><i style="width:'+locked*2.5+'%;background:#d8b27d"></i></div><small>사용 가능 '+s.available[j]+' FC · 잠금 '+locked+' FC</small></div>'
+ }).join('')+'<div class="split entry"><b>가족 총액</b><b>'+s.total+' FC</b></div>';
+ el('budget').innerHTML=[['미배정',s.free],['준비금',s.reserve],['현금 지급 누계',s.paid],['교육 예산 합계',30000]].map(([k,n])=>'<div class="split entry"><span>'+k+'</span><b>'+num(n)+'원</b></div>').join('')+'<p class="small foot">이달 누적 발행 '+s.issued+' / 300 FC · 1 FC = 100원</p>';
+ el('prev').disabled=step===0;el('next').textContent=step===10?'처음부터':'다음 단계 ›';el('jump').value=step;
+}
+el('jump').innerHTML=scenes.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s[0]+'</option>').join('');
+el('jump').onchange=e=>{step=Number(e.target.value);drawStory()};
+el('prev').onclick=()=>{step=Math.max(0,step-1);drawStory()};
+el('next').onclick=()=>{step=(step+1)%11;drawStory()};
+drawStory();
+
+const names=['가온','다온','라온','아빠','엄마'];
+const tasks=['책장 정리 도와주기','그림 그리기 알려주기','보드게임 준비 도와주기','선물'];
+const titles=['제안 작성','상대방 동의','부모 검토','최종 잠금','이행 확인','정산 완료','취소됨','이의 조정'];
+function fresh(){return {role:0,p:0,r:1,q:10,task:0,stage:0,balances:[30,30,30,0,0],logs:[],done:[],review:-1,votes:[],plan:'',pause:false,number:1}}
+let t=fresh();
+const closed=x=>[5,6].includes(x.stage);
+const locked=x=>[4,7].includes(x.stage);
+function allowedTrade(x){
+ const {role:a,p,r,stage:s}=x,party=a===p||a===r,adult=a>=3&&!party;
+ if(closed(x))return ['again'];
+ if(!s)return a===p?['send']:[];
+ if(s===7){
+ if(!x.plan)return a===x.review?['release','retry']:[];
+ if(party&&!x.votes.includes(a))return ['yes','no'];
+ return [];
+ }
+ const actions=[];
+ if(s===1&&a===r)actions.push('agree','reject');
+ if(s===2&&adult)actions.push('review',x.pause?'reject':'pause',...(x.pause?[]:['reject']));
+ if(s===3&&a===p)actions.push('lock');
+ if(s===4&&party){
+ if(!x.done.includes(a))actions.push('finish');
+ actions.push('dispute');
+ }
+ if(party&&!(s===1&&a===r)&&!(s===4&&x.done.length))actions.push('cancel');
+ return actions;
+}
+function heldBy(x,i){return locked(x)&&x.p===i?x.q:0}
+function move(x,op){
+ if(!allowedTrade(x).includes(op))return x;
+ const y=JSON.parse(JSON.stringify(x)),{role:a,p,r,q}=y;
+ if(op==='again')return {...fresh(),balances:y.balances,logs:y.logs,number:y.number+1,p:a,role:a,r:a===0?1:0,q:Math.min(y.balances[a],10)||1};
+ const log=msg=>y.logs.unshift({n:y.number,a,msg,s:y.stage});
+ switch(op){
+ case 'send':
+ if(!Number.isSafeInteger(q)||q<1||q>y.balances[p]||p===r||!names[r]||!tasks[y.task])return x;
+ y.stage=1;log(tasks[y.task]+' · '+names[p]+' → '+names[r]+' '+q+' FC 제안 및 동의');break;
+ case 'agree':y.stage=p>=3&&r>=3?3:2;log('조건에 동의');break;
+ case 'pause':y.pause=true;log('검토 보류 · 조건을 함께 확인해요');break;
+ case 'review':y.stage=3;y.review=a;log('독립 검토 완료');break;
+ case 'lock':if(y.balances[p]<q)return x;y.stage=4;log(q+' FC 잠금');break;
+ case 'finish':
+ y.done.push(a);log('이행 확인');
+ if(y.done.length===2){y.balances[p]-=q;y.balances[r]+=q;y.stage=5;log('정산 완료 · '+names[p]+' → '+names[r]+' '+q+' FC');}break;
+ case 'dispute':y.stage=7;if(y.review<0)y.review=3;log('이행 여부에 이의 제기 · 잠금 유지');break;
+ case 'release':case 'retry':y.plan=op;y.votes=[];log(op==='release'?'취소와 잠금 해제 제안':'이행 재확인 제안');break;
+ case 'no':y.plan='';y.votes=[];log('조정안 거절 · 재검토 요청');break;
+ case 'yes':y.votes.push(a);log('조정안 동의');
+ if(y.votes.length===2){y.stage=y.plan==='release'?6:4;y.done=[];log(y.stage===6?'합의 취소 · 잠금 해제':'이행 재확인 · 잠금 유지')}break;
+ case 'reject':case 'cancel':y.stage=6;log((op==='reject'?'거절':'취소')+(locked(x)?' · '+q+' FC 잠금 해제':' · 잔액 유지'));break;
+ }
+ return y;
+}
+function nextRoles(x){
+ const {stage:s,p,r}=x;
+ if(!s||s===3)return [p];if(s===1)return [r];
+ if(s===2)return [3,4].filter(i=>i!==p&&i!==r);
+ if(s===4)return [r,p].filter(i=>!x.done.includes(i));
+ if(s===7)return x.plan?[p,r].filter(i=>!x.votes.includes(i)):[x.review];
+ return [];
+}
+function button(op,label,cls=''){return '<button type="button" class="'+cls+'" data-tr="'+op+'">'+label+'</button>'}
+function options(list,selected,skip=-1){return list.map((v,i)=>i===skip?'':'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+v+'</option>').join('')}
+const tradeRoot=el('trade');
+function drawTrade(){
+ const {role:a,p,r,q,stage:s,balances:b,task:k}=t, from=names[p],to=names[r],next=nextRoles(t),ops=allowedTrade(t);
+ const isNext=next.includes(a),relevant=a===p||a===r||a>=3;
+ const hint=[
+ '보낼 사람과 받을 사람, 약속을 정해요. 제안을 보내면 보내는 사람의 동의가 기록돼요.',
+ to+' 역할로 조건을 읽고 결정해요. 거절해도 잔액은 그대로예요.',
+ t.pause?'검토를 보류했어요. 가족이 조건을 확인한 뒤 검토를 이어가세요.':'당사자가 아닌 부모 한 명이 자발적인 참여와 적절한 금액을 확인해요.',
+ from+' 역할로 '+q+' FC를 따로 두세요. 아직 상대방에게 넘어가지 않아요.',
+ (k===3?'선물을 주고받기로 한 약속':'도움을 주고받은 사실')+'을 각자 확인해요. 두 번째 확인과 동시에 정산돼요.',
+ from+'에게서 '+to+'에게 '+q+' FC가 이동했어요. 가족 총액은 그대로예요.',
+ '거래가 끝났어요. 이 거래로 이동한 FC는 없어요.',
+ t.plan?(t.plan==='release'?'취소하고 잠금을 풀자는':'잠금을 유지하고 이행을 다시 확인하자는')+' 조정안에 두 사람의 동의가 필요해요.':'정산을 멈췄어요. 잠금을 유지하고 검토자가 조정안을 제안해요.'
+ ][s];
+ const label={send:'동의하고 제안 보내기',agree:'조건에 동의',reject:'거절하기',pause:'보류',review:'검토 승인',lock:q+' FC 잠그기',finish:(k===3?'선물 확인':a===p?'도움을 받았어요':'도움을 줬어요')+(t.done.length?' · 정산':''),cancel:'거래 취소',dispute:'이의 제기',release:'취소 제안',retry:'이행 재확인 제안',yes:'조정안 동의',no:'다시 논의',again:'잔액 유지하고 새 거래'};
+ const roles=names.map((n,i)=>'<button data-role="'+i+'" aria-pressed="'+(i===a)+'">'+n+'</button>').join('');
+ const phase=s===7?4:s===6?-1:Math.min(s,5);
+ let action='';
+ if(!s&&a===p){
+ action='<div class="form"><label>받는 사람<select id="receiver">'+options(names,r,p)+'</select></label><label>보낼 FC<input id="qty" type="number" min="1" step="1" max="'+b[p]+'" value="'+q+'" inputmode="numeric"></label><label class="wide">약속<select id="task">'+options(tasks,k)+'</select></label></div><p class="small" id="valid">보낼 수 있는 금액은 '+b[p]+' FC예요.</p>';
+ }
+ if(!isNext&&next.length)action+='<div class="trBtns">'+next.map(i=>button('switch'+i,names[i]+' 역할로 전환 ›','solid')).join('')+'</div>';
+ if(isNext&&s===4&&next.length===2)action+=button('switch'+next.find(i=>i!==a),names[next.find(i=>i!==a)]+' 역할로 전환 ›','link');
+ if(s===4)action+='<div class="checks">'+[p,r].map(i=>names[i]+(t.done.includes(i)?' ✓ 확인':' · 대기')).join('　')+'</div>';
+ action+='<div class="trBtns">'+ops.map((op,i)=>button(op,label[op],!i&&isNext&&!['cancel','dispute'].includes(op)||op==='again'?'solid':'plain')).join('')+'</div>';
+ const ledger=names.map((n,i)=>{let h=heldBy(t,i);return '<tr '+(a===i?'class="me"':'')+'><th>'+n+(a===i?' · 나':'')+'</th><td>'+ (b[i]-h)+'</td><td>'+h+'</td><td>'+b[i]+'</td></tr>'}).join('');
+ const history=t.logs.map(l=>'<li><b>'+names[l.a]+'</b> '+l.msg+' <small>· 거래 '+l.n+'</small></li>').join('');
+ tradeRoot.innerHTML='<div class="split"><h1>가족 거래</h1><button class="link" data-tr="restart">거래 연습 초기화</button></div><div class="rolebar"><b>내 역할</b><div class="segments" role="group" aria-label="체험 역할">'+roles+'</div></div>'+
+ '<div class="rail">'+['제안','합의','검토','잠금','이행','정산'].map((v,i)=>'<span class="'+(i===phase?'at':i<phase?'past':'')+'">'+(i<phase?'✓ ':'')+v+'</span>').join('')+'</div>'+
+ '<div class="board"><section><div class="split"><h2>'+(!s?'보내는 사람 · '+from:from+' → '+to+'　'+q+' FC')+'</h2><small>거래 '+t.number+'</small></div>'+
+ (!s?'<div class="trBtns sample">'+button('book','책장 정리 10 FC')+button('art','그림 수업 5 FC')+'</div>':'<p class="small compact">'+tasks[k]+'</p>')+
+ '<div class="panel compact"><h2 tabindex="-1" id="trStatus">'+titles[s]+(s===2&&t.pause?' · 보류 중':'')+'</h2><p class="ex">'+(relevant?hint:'이번 거래에 참여하지 않아요. 아래에서 다음 역할을 선택하세요.')+'</p>'+action+'</div>'+
+ (s===0?'<p class="small foot">작성 중에는 위에서 보내는 사람을 바꿀 수 있어요. 제안 후에는 역할만 전환돼요.</p>':'')+
+ '</section><section><div class="split"><h2>가족 지갑</h2><b>총 '+b.reduce((i,j)=>i+j,0)+' FC</b></div><table><thead><tr><th>가족</th><th>사용 가능</th><th>잠금</th><th>총액</th></tr></thead><tbody>'+ledger+'</tbody></table><p class="small">연습용 공동 화면 · 단위 FC</p><h2 class="sub">거래 기록</h2><ol class="trail">'+(history||'<li>제안하면 이곳에 순서대로 기록돼요.</li>')+'</ol></section></div><p class="small foot">역할 연습은 세 자녀가 각 30 FC로 시작해요. 오늘·FC 지갑·FC 순환의 예시와 별도로 작동하며 새로고침하면 초기화돼요.</p>';
+ el('announcement').textContent=names[a]+' 역할, '+titles[s];
+}
+function tradeReset(){t=fresh();drawTrade()}
+function selectRole(i){
+ if(!t.stage){if(i===t.r)t.r=t.p;t.p=i}
+ t.role=i;drawTrade();
+}
+tradeRoot.addEventListener('input',e=>{
+ if(e.target.id==='qty'){
+ t.q=Number(e.target.value);
+ const ok=Number.isSafeInteger(t.q)&&t.q>0&&t.q<=t.balances[t.p];
+ el('valid').textContent=ok?'보낼 수 있는 금액은 '+t.balances[t.p]+' FC예요.':'잔액 안에서 1 FC 이상의 정수를 입력하세요.';
+ e.target.setAttribute('aria-invalid',String(!ok));
+ }
+});
+tradeRoot.addEventListener('change',e=>{
+ if(e.target.id==='receiver')t.r=+e.target.value;
+ if(e.target.id==='task')t.task=+e.target.value;
+});
+tradeRoot.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn||!tradeRoot.contains(btn))return;
+ if(btn.dataset.role!==undefined){selectRole(+btn.dataset.role);tradeRoot.querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ const op=btn.dataset.tr;if(!op)return;
+ if(op.startsWith('switch')){selectRole(+op.slice(6));el('trStatus').focus({preventScroll:true});return}
+ if(!t.stage&&['book','art'].includes(op)){
+ const art=op==='art';Object.assign(t,{role:art?2:0,p:art?2:0,r:art?0:1,q:art?5:10,task:art?1:0});drawTrade();return;
+ }
+ const before=t,after=op==='restart'?fresh():move(t,op);
+ if(after===t){notify('잔액과 금액을 확인해 주세요.');return}
+ const commit=()=>{if(before!==t)return;t=after;drawTrade();el('trStatus').focus({preventScroll:true})};
+ const message={restart:'가족 거래와 기록만 지우고 세 자녀의 잔액을 각 30 FC로 되돌려요.',lock:'사용 가능액이 '+(t.balances[t.p]-t.q)+' FC가 돼요. 총액은 그대로예요.',cancel:locked(t)?'잠금이 풀리고 사용 가능액이 복구돼요.':'잔액은 바뀌지 않아요.',dispute:'이행 여부를 다시 검토할 때까지 잠금을 유지해요.',finish:after.stage===5?'두 사람의 확인이 끝나면 즉시 정산돼요.':'상대방이 확인할 때까지 잠금을 유지해요.',send:'제안을 보내면 조건에 동의한 것으로 기록해요. 금액은 아직 이동하지 않아요.',yes:after.stage===6?'합의 취소로 잠금이 풀려요.':'다른 사람의 동의까지 확인해요.'}[op];
+ if(message)openModal(btn.textContent, (op==='restart'?'':names[t.p]+' → '+names[t.r]+' · '+t.q+' FC · '+tasks[t.task]+'. ')+message,[makeButton('돌아가기','secondary',closeModal),makeButton('확인','primary',()=>{closeModal();commit()})],btn);
+ else commit();
+});
+drawTrade();
+
+const quizBox=el('quizBox');
+let session=null;
+const presets=['일차함수 y=2x+3','observe = 관찰하다\ncompare = 비교하다\npredict = 예측하다','증발 = 액체 표면에서 기체로 변하는 현상\n응결 = 기체가 액체로 변하는 현상\n융해 = 고체가 액체로 변하는 현상'];
+function inputSeed(){
+ const n=notes.get('study');
+ if(!n)return '';const items=[n.goal,n.memo].filter(Boolean);return items.find(v=>/y\s*=/i.test(v))||items.join('\n')
+}
+function freshQuiz(){return {page:'input',text:inputSeed(),first:[],round:0,queue:[],index:0,history:[[],[],[]],pick:null,feedback:false,plan:'',saved:'',hint:false}}
+function wipeQuiz(){session=null;quizBox.hidden=true;quizBox.innerHTML='';el('listing').hidden=false;quizCaption()}
+function quizCaption(){
+ el('quizStart').textContent=!session?'미니 퀴즈 시작 ›':session.page==='result'?'복습 결과 보기 ›':session.page==='input'?'입력 이어가기 ›':'이어서 풀기 ›';
+ el('quizDesc').textContent=session?.saved?'다음 복습 · '+session.saved:notes.has('study')?'오늘 학습한 내용을 불러와 세 문제로 확인해요.':'공부한 내용을 직접 적거나 예시로 세 문제를 풀어 보세요.'
+}
+function enterQuiz(){
+ if(!session)session=freshQuiz();
+ quizBox.hidden=false;el('listing').hidden=true;showQuiz()
+}
+function leaveQuiz(){quizBox.hidden=true;el('listing').hidden=false;quizCaption();el('quizStart').focus()}
+function parseTopic(raw){
+ const text=raw.trim();
+ if(!text)throw Error('식 하나 또는 서로 다른 개념과 뜻 세 쌍을 적어 주세요.');
+ const compact=text.replace(/[ \t]/g,'').replace(/−/g,'-').toLowerCase();
+ if(!compact.includes('\n')&&/y=/.test(compact)){
+  const m=compact.match(/^(?:일차함수[:：]?)?y=([+-]?\d*)x([+-]\d+)?$/);
+  if(!m)throw Error('식은 한 줄로 적어 주세요. 예: y=-3x+2');
+  const a=Number(m[1]==='-'?'-1':m[1].replace(/^\+$/,'')||1),b=Number(m[2]||0);
+  if(!a||Math.abs(a)>99||Math.abs(b)>99)throw Error('기울기는 0이 아닌 정수, 두 계수의 절댓값은 99 이하로 적어 주세요.');
+  return {a,b,title:'일차함수'}
+ }
+ const pairs=text.split(/\n/).filter(l=>l.trim()).map(l=>l.split(/[:=：]/).map(v=>v.trim()));
+ if(pairs.length!==3||pairs.some(p=>p.length!==2||!p[0]||!p[1]||p[0].length>60||p[1].length>100)){
+  throw Error('자유 문장은 자동 분석하지 않아요. 위 예시를 선택하거나 ‘용어 = 뜻’을 세 줄로 적어 주세요. 일차함수는 y=2x+3처럼 식을 적어 주세요.')
+ }
+ if([0,1].some(i=>new Set(pairs.map(p=>p[i].toLowerCase())).size!==3))throw Error('같은 용어나 같은 뜻이 있어요. 서로 다른 세 쌍을 사용하세요.');
+ return {pairs,title:'개념과 뜻'}
+}
+function equation(a,b){return 'y = '+(a===1?'':a===-1?'-':a)+'x'+(b?' '+(b>0?'+ ':'− ')+Math.abs(b):'')}
+function question(topic,id,round){
+ let tag,prompt,answer,wrong,why,hint,explain,source;
+ if(topic.pairs){
+  const pairs=topic.pairs,side=round%2,term=pairs[id][side];answer=pairs[id][1-side];tag=pairs[id][0];source='내가 입력한 세 쌍';
+  prompt='“'+term+'”에 연결되는 '+(side?'용어':'뜻')+'은 무엇일까요?';
+  wrong=pairs.filter((_,i)=>i!==id).map(p=>p[1-side]);
+  why=pairs.filter((_,i)=>i!==id).map(p=>'선택한 항목은 입력 내용에서 “'+p[side]+'”와 짝이에요.');
+  hint='예시나 쓰임을 떠올리고 보기 두 개를 먼저 제외해 보세요.';
+  explain='내가 입력한 짝은 “'+pairs[id][0]+' = '+pairs[id][1]+'”예요.'
+ }else{
+  let {a,b}=topic;
+  if(round){a=(a>0?1:-1)*(Math.abs(a)+round);b+=round;}
+  const x=round+2;source=equation(a,b);
+  tag=['기울기','y절편','값 대입'][id];answer=[a,b,a*x+b][id];
+  prompt=['이 식의 기울기는 얼마일까요?','그래프가 y축과 만나는 점의 y좌표는 얼마일까요?','x = '+x+'일 때 y는 얼마일까요?'][id];
+  hint=['x가 1 커질 때 y가 얼마나 변하는지 생각해요.','y축 위에서는 x가 0이에요.','x에 수를 넣고 곱셈부터 계산해요.'][id];
+  explain=['x에 곱해진 수가 기울기예요. x가 1 늘면 y의 변화량은 '+a+'예요.','x에 0을 넣으면 x가 있는 항이 사라져요. 남는 값은 '+b+'예요.',a+' × '+x+(b<0?' − '+Math.abs(b):' + '+b)+' = '+answer+'. 곱셈을 먼저 하고 상수항을 더해요.'][id];
+  const candidates=[[[b,'이 값은 y절편이에요. x에 곱한 수를 찾아보세요.'],[-a,'기울기의 부호를 반대로 골랐어요.']],[[a,'이 값은 기울기예요. x에 0을 넣어 보세요.'],[-b,'상수항의 부호를 다시 살펴보세요.']],[[a*x,'곱셈 결과까지 계산했어요. 상수항도 반영해 보세요.'],[a+x+b,'x의 계수와 x를 더한 값이에요. 두 수는 곱해요.']]][id];
+  wrong=[];why=[];
+  for(const [val,msg] of candidates.concat([[answer+1,'정답보다 1 커요. 계산을 한 단계씩 확인해요.'],[answer-1,'정답보다 1 작아요. 계산을 한 단계씩 확인해요.']]))if(val!==answer&&!wrong.includes(val)&&wrong.length<2){wrong.push(val);why.push(msg)}
+ }
+ const choices=wrong.map((v,i)=>({label:String(v),why:why[i],ok:false}));
+ choices.splice((id*2+round+1)%3,0,{label:String(answer),ok:true,why:''});
+ return {id,tag,prompt,source,choices,hint,explain,answer:String(answer)}
+}
+const qb=(id,text,css='plain')=>'<button type="button" class="'+css+'" data-q="'+id+'">'+esc(text)+'</button>';
+function latest(q,i){return q.history[i].at(-1)}
+function missing(q){return [0,1,2].filter(i=>!latest(q,i)?.ok)}
+function enqueue(q){
+ q.queue=(q.round?missing(q):[0,1,2]).map(i=>question(q.topic,i,q.round));q.index=0;q.pick=null;q.feedback=false;q.hint=false;q.page='solve'
+}
+function grade(q){
+ if(q.page!=='solve'||q.feedback||q.pick===null)return;
+ const item=q.queue[q.index],chosen=item.choices[q.pick];
+ if(!chosen)return;
+ q.history[item.id].push({...item,selected:chosen.label,ok:chosen.ok,reason:chosen.why,round:q.round,hintUsed:q.hint});
+ if(!q.round)q.first.push(chosen.ok);q.feedback=true
+}
+function advance(q){
+ if(!q.feedback||q.page!=='solve')return;
+ q.feedback=false;q.hint=false;q.pick=null;
+ if(++q.index>=q.queue.length)q.page='result'
+}
+function showQuiz(focus=true){
+ const q=session;let html='',title='',sub='';
+ if(q.page==='input'){
+ title='무엇을 배웠나요?';sub='학습 내용';
+ html='<div class="qExamples">'+['수학 · 일차함수','영어 · 단어','과학 · 상태 변화'].map((v,i)=>qb('eg'+i,v)).join('')+'</div>'+
+ '<label for="qText">학습 내용</label><textarea id="qText" maxlength="520" rows="4" placeholder="예: y=2x+3 또는 용어 = 뜻 세 줄">'+esc(q.text)+'</textarea>'+
+ '<p class="small">일차함수 식 한 개 또는 용어와 뜻 세 쌍을 입력해요. 입력한 짝을 정답으로 사용해요. 이름이나 학교는 적지 마세요.</p>'+
+ (inputSeed()?qb('load','오늘 학습 내용 다시 불러오기','link'):'')+
+ '<p id="qError" role="alert"></p><div class="trBtns">'+qb('make','세 문제 만들기','solid')+'</div>'
+ }else if(q.page==='solve'){
+ const item=q.queue[q.index],r=latest(q,item.id);
+ sub=(q.round?'재도전 '+q.round+'회차':'첫 도전')+' · '+(q.index+1)+' / '+q.queue.length;
+ title=item.prompt;
+ html='<div class="qSource">'+esc(item.source)+'</div><div class="qAnswers" role="group" aria-label="답 하나 고르기">'+item.choices.map((o,i)=>'<button data-q="opt'+i+'" aria-pressed="'+(q.pick===i)+'" '+(q.feedback?'disabled':'')+'><b>'+['A','B','C'][i]+'</b><span>'+esc(o.label)+'</span>'+(q.feedback&&o.ok?'<strong>정답</strong>':q.pick===i?'<strong>선택</strong>':'')+'</button>').join('')+'</div>';
+ if(!q.feedback)html+=(q.hint?'<p class="qNote">'+esc(item.hint)+'</p>':qb('hint','힌트 보기','link'))+'<div class="trBtns"><button class="solid" data-q="grade" '+(q.pick===null?'disabled':'')+'>답 확인</button></div>';
+ else html+='<div class="qNote" role="status"><b>'+(r.ok?'맞았어요':'함께 확인해 봐요')+' · '+esc(item.tag)+'</b><p>'+esc(r.reason)+' '+esc(item.explain)+'</p></div><div class="trBtns">'+qb('next',q.index+1===q.queue.length?'결과와 복습 보기':'다음 문제','solid')+'</div>';
+ }else{
+ const miss=missing(q),score=q.first.filter(Boolean).length;
+ sub='나의 복습 기록';title=miss.length?'다시 볼 개념이 '+miss.length+'개 있어요.':'세 개념을 모두 확인했어요.';
+ html='<div class="qStats"><div>첫 도전<b>'+score+' / 3</b></div><div>현재 확인<b>'+(3-miss.length)+' / 3</b></div><div>남은 복습<b>'+miss.length+'개</b></div></div>'+
+ (miss.length?'<div class="trBtns">'+qb('retry','다시 볼 '+miss.length+'문제 풀기','solid')+'</div><p class="small">'+(q.topic.pairs?'입력한 용어와 뜻을 번갈아 물어봐요.':'같은 개념을 다른 숫자로 연습해요.')+'</p>':'<p class="qNote">오늘 배운 내용을 내 말로 설명해 보세요.</p>')+
+ q.history.map((h,i)=>'<details '+(miss.includes(i)?'open':'')+'><summary>'+esc(h[0].tag)+' · '+(miss.includes(i)?'다시 보기':h.length>1?'재도전 성공':'첫 도전 정답')+'</summary>'+h.map(r=>'<div class="qHistory"><b>'+(r.round?'재도전 '+r.round:'첫 도전')+(r.hintUsed?' · 힌트 사용':'')+'</b><p>'+esc(r.source)+' · '+esc(r.prompt)+'</p><p>내 답 '+esc(r.selected)+' / 정답 '+esc(r.answer)+'</p><p>'+esc(r.reason)+' '+esc(r.explain)+'</p></div>').join('')+'</details>').join('')+
+ '<label for="qPlan">다음에 해 볼 일</label><input id="qPlan" maxlength="100" value="'+esc(q.plan)+'" placeholder="다음 복습 한 줄"><div class="trBtns">'+qb('savePlan','복습 메모 저장')+qb('again','새 퀴즈','link')+'</div><p id="qSaved" role="status">'+(q.saved?'저장한 메모 · '+esc(q.saved):'')+'</p>'
+ }
+ quizBox.innerHTML='<div class="split"><b>AI 미니 퀴즈 · 오프라인 모의 체험</b>'+qb('leave','오늘로','link')+'</div><div class="qPaper"><p class="small">'+esc(sub)+'</p><h2 id="qHeading" tabindex="-1">'+esc(title)+'</h2>'+html+'</div><p class="small">이 시안은 미리 정한 규칙으로 출제해요. 외부 AI로 전송하지 않아요. 정답 수는 VP와 FC에 영향을 주지 않아요. 새로고침하면 사라져요.</p>';
+ if(focus){window.scrollTo(0,0);el('qHeading').focus({preventScroll:true})}
+}
+function quizAction(key){
+ const q=session;if(!q)return;
+ if(key==='leave'){leaveQuiz();return}
+ if(q.page==='input'){
+ if(key==='load'||/^eg[012]$/.test(key)){q.text=key==='load'?inputSeed():presets[+key[2]];el('qText').value=q.text;el('qError').textContent='';el('qText').focus();return}
+ if(key!=='make')return;
+ q.text=el('qText').value;
+ try{q.topic=parseTopic(q.text)}catch(e){el('qError').textContent=e.message;el('qText').focus();return}
+ enqueue(q)
+ }else if(q.page==='solve'){
+ if(/^opt[012]$/.test(key)&&!q.feedback){q.pick=+key[3];showQuiz(false);quizBox.querySelector('[data-q="'+key+'"]').focus({preventScroll:true});return}
+ else if(key==='hint'&&!q.feedback){q.hint=true}
+ else if(key==='grade'){grade(q)}
+ else if(key==='next'){advance(q)}
+ else return
+ }else{
+ if(key==='retry'&&missing(q).length){q.round++;enqueue(q)}
+ else if(key==='savePlan'){q.saved=el('qPlan').value.trim();q.plan=q.saved;quizCaption();el('qSaved').textContent=q.saved?'저장한 메모 · '+q.saved:'메모를 비웠어요.';return}
+ else if(key==='again'){openModal('새 퀴즈를 만들까요?','이번 퀴즈의 풀이 기록과 복습 메모가 사라져요. 학습 실천 기록은 유지돼요.',[makeButton('돌아가기','secondary',closeModal),makeButton('새 퀴즈','primary',()=>{closeModal();session=freshQuiz();showQuiz()})]);return}
+ else return
+ }
+ showQuiz()
+}
+quizBox.addEventListener('input',e=>{if(!session)return;if(e.target.id==='qText')session.text=e.target.value;if(e.target.id==='qPlan')session.plan=e.target.value});
+quizBox.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b&&!b.disabled)quizAction(b.dataset.q)});
+el('quizStart').addEventListener('click',enterQuiz);
+
+      quizCaption();
+      bind('go',go);
+      bind('period',v=>{period=v;picked=-1;segment=-1;growth()});
+      bind('sample',v=>{held=+v;filter='all';el('why').open=held>0;purse()});
+      bind('filter',v=>{filter=v;purse()});
+      el('toggle').addEventListener('click',()=>{hide=!hide;growth()});
+      el('all').addEventListener('click',()=>{picked=-1;growth();document.querySelector('[data-period="'+period+'"]').focus()});
+      bind('upcoming',(v,b)=>openModal('더보기','가족 약속과 회고는 후속 단계에서 열려요.',[makeButton('닫기','primary',closeModal)],b));
+      growth();
+      render();
+    })();
+  </script>
+</body>
+</html>

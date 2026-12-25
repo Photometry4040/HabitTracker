@@ -219,3 +219,7 @@ React 18 + Vite 4 | Tailwind CSS 3.3 | Lucide React | Recharts 3.1 | Supabase (P
 ## Documentation
 
 See `docs/` folder: `INDEX.md` (navigation), `00-overview/` (status/plans), `01-architecture/` (current), `03-deployment/` (guides)
+
+## Family Value refactor (approved v0.13)
+
+For Family Value tasks, start at [docs/family-value/README.md](docs/family-value/README.md), then read the approval record, development handoff and [Claude Code start prompt](docs/family-value/development/CLAUDE_CODE_START.md). Follow the staged PR plan. The original app instructions remain applicable to unrelated HabitTracker work. Use isolated synthetic data, and do not connect prototype flows to production data or real payouts.

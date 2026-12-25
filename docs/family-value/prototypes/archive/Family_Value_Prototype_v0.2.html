@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Family Value — 오늘의 실천</title>
+  <style>*{box-sizing:border-box}
+:root{--ink:#25221e;--muted:#676360;--red:#e34432;--peach:#ffefe5;--line:#e4e4e4;--blue:#0f66ae;background:#fefdfc;color:var(--ink);font:16px/1.5 Inter,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+body,h1,h2,h3,p{margin:0}button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;min-width:44px;border-radius:8px}button:hover{background:#f9f7f6}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}.top,main{max-width:984px;margin:auto;padding:0 32px}.top,.brand,.heading,.meta,.action,.action-controls,.state-row,.weekly,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{min-height:68px}.brand{font:600 21px Graphik,Inter,sans-serif;letter-spacing:-.7px;gap:9px}.mark{width:25px;height:23px;display:flex;align-items:flex-end;gap:3px;transform:skew(-12deg)}.mark i{width:6px;border-radius:4px;background:var(--red);height:65%}.mark i:nth-child(2){height:100%}.mark i:last-child{height:42%}
+.meta,.date,.action-label,.record-count,.state-label,.reset,aside p,.note{font-size:14px;color:var(--muted)}.reset{padding:0 6px}.meta span{border-right:1px solid #d8d7d6;padding-right:14px}
+main{padding-top:54px;padding-bottom:calc(116px + env(safe-area-inset-bottom))}.date{margin-bottom:6px}.heading{align-items:baseline;flex-wrap:wrap;gap:4px}h1{font:600 38px/1.25 Graphik,Inter,sans-serif;letter-spacing:-1.2px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;margin-top:28px}.actions{border-top:2px solid var(--ink)}.action{padding:22px 0;gap:6px;border-bottom:1px solid var(--line)}.action-info{min-width:0}.action-title{font-size:18px;font-weight:600;letter-spacing:-.45px}.action-label{margin-top:5px}.action-controls,.state-row{gap:6px;flex-shrink:0}.action-controls button,.edit-btn{padding:0 10px;font-size:14px;color:var(--muted)}button[data-action=complete]{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}button[data-action=complete]:before{content:'';width:17px;height:17px;border:1.7px solid #88817b;border-radius:50%}button[data-action=complete]:hover{background:var(--peach)}button[data-action=complete]:hover:before{border-color:var(--red)}
+.state-label{display:flex;align-items:center;gap:6px;color:var(--ink)}.state-icon{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--peach);color:#9f281b;font-weight:700}.rest .state-icon{background:#f0efef;color:var(--muted)}.state-row .edit-btn{color:var(--blue)}
+aside{background:#fff6f0;border-radius:10px;align-self:start;padding:20px 22px}aside h2{font-size:15px;font-weight:600}.value{font-size:29px;color:var(--ink);font-weight:600;letter-spacing:-.5px;margin:5px 0}.unit{font-size:16px;margin-left:5px}.weekly{font-size:14px;flex-wrap:wrap;gap:4px}.weekly strong{white-space:nowrap}aside button{color:var(--blue);font-size:14px;text-align:left}aside section+section{border-top:1px solid #e9dcd4;margin-top:6px;padding-top:18px}.note{margin:20px 0;line-height:1.7}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:2}.nav-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-btn{border-radius:15px;color:var(--muted);font-size:14px}.nav-btn[aria-current]{background:var(--peach);color:var(--ink);font-weight:600}.nav-btn[aria-current]:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 6px 2px 0}
+.toast{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;border-radius:8px;background:#25221e;color:white;padding:10px 16px;opacity:0;pointer-events:none;font-size:14px}.toast.open{opacity:1}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{max-width:92vw;width:384px;border:1px solid var(--line);border-radius:15px;padding:24px;color:inherit}dialog::backdrop{background:#25221e55}dialog h2{font-size:21px}dialog p{color:var(--muted);margin:12px 0 20px}.dialog-actions{display:grid;gap:10px}.dialog-actions button{padding:10px 14px}.opt{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f9f7f6}.opt[aria-pressed=true]{background:var(--peach)}.opt[aria-pressed=true] strong:before{content:'✓ '}.dialog-actions .primary{background:var(--red);color:white;font-size:19px;font-weight:700;box-shadow:0 3px #ffb399}.primary:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:800px){.top,main{padding-inline:20px}.top{min-height:58px}.layout{grid-template-columns:1fr;gap:26px;margin-top:18px}main{padding-top:32px}h1{font-size:31px}.action{padding:18px 0}.action-title{font-size:16px}.action-controls button{padding:0 5px}.action-controls,.state-row{gap:3px}.action-label,.action-controls button,.state-label,.record-count,.meta,.reset{font-size:13px}aside{display:grid;grid-template-columns:1.3fr 1fr;padding:16px;gap:12px}aside section+section{border-top:0;border-left:1px solid #e9dcd4;margin:0;padding:0 0 0 14px}.value{font-size:24px}.weekly{font-size:13px}.brand{font-size:18px}.meta{gap:6px}.meta span{padding-right:8px}.top{gap:5px}.note{font-size:13px}}
+@media(max-width:480px){.action{flex-wrap:wrap}.action-controls{margin-left:auto}.action-title{overflow-wrap:anywhere}.action-label{font-size:12px}.action-controls button{padding:0 4px}.action-controls button[data-action=complete]{gap:4px}.brand{font-size:17px}.meta span{border:none;padding:0}.state-row{gap:6px}.top,main{padding-inline:16px}}
+@media(max-width:359px){aside{display:block}aside section+section{padding:12px 0 0;border:0;border-top:1px solid var(--line)}.top{flex-wrap:wrap}.action{align-items:start}.meta{flex-wrap:wrap}}
+</style></head><body><header><div class="top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Family Value</div><div class="meta"><span>자녀 A · 가상 기록</span><button id="reset" class="reset" aria-label="가상 기록 초기화">초기화</button></div></div></header>
+<main>
+<p class="date">12월 25일 금요일</p>
+<div class="heading"><h1>오늘의 실천</h1><span class="record-count" id="record-count"></span></div>
+<div class="layout">
+<section class="actions" aria-label="나의 계획"><div id="action-list"></div></section>
+<aside aria-label="내 성장과 지갑">
+<section><h2>오늘의 성장</h2><p class="value" id="today-value"></p><div class="weekly"><span>이번 주</span><strong id="week-value"></strong></div><button data-upcoming="growth">내 성장 보기 ›</button></section>
+<section><h2>가족 지갑</h2><p class="value" id="wallet-value"></p><button data-upcoming="wallet">지갑 보기 ›</button></section>
+</aside></div>
+<p class="note">VP는 내 성장 기록이에요. 현금으로 바꿀 수 없고, 가족끼리 쓰는 FC와 따로 계산해요.</p>
+</main>
+<nav class="bottom-nav" aria-label="주 메뉴"><div class="nav-inner">
+<button class="nav-btn" id="nav-today" aria-current="page">오늘</button>
+<button class="nav-btn" data-upcoming="growth">내 성장</button>
+<button class="nav-btn" data-upcoming="wallet">FC 지갑</button>
+<button class="nav-btn" data-upcoming="more">더보기</button></div></nav>
+<div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <div class="dialog-content">
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="dialog-message" id="dialog-message"></p>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </div>
+  </dialog>
+  <noscript><p style="text-align:center;padding:18px;font-size:15px">이 프로토타입을 체험하려면 브라우저의 JavaScript를 활성화해 주세요.</p></noscript>
+  <script>
+    'use strict';
+    (() => {
+      const definitions = Object.freeze([
+        Object.freeze({id:'study', title:'자기주도학습', detail:'60분', vp:15000}),
+        Object.freeze({id:'desk', title:'내 책상 정리', detail:'5분', vp:3000}),
+        Object.freeze({id:'meal', title:'먹은 그릇 치우기', detail:'식사 후', vp:2000})
+      ]);
+      const previousWeek = 45000;
+      const wallet = Object.freeze({available:30});
+      const allowed = new Set(['pending', 'completed', 'rest']);
+      const state = new Map(definitions.map(a => [a.id,'pending']));
+      const root = document.getElementById('action-list');
+      const dialog = document.getElementById('dialog');
+      const dt = document.getElementById('dialog-title');
+      const dm = document.getElementById('dialog-message');
+      const da = document.getElementById('dialog-actions');
+      const announce = document.getElementById('announcement');
+      const toast = document.getElementById('toast');
+      const num = n => n.toLocaleString('ko-KR');
+      let toastTimer;
+      let returnTarget = null;
+      let focusAfterClose = null;
+
+      function notify(message) {
+        announce.textContent = '';
+        announce.textContent = message;
+        toast.textContent = message;
+        toast.classList.add('open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('open'), 2400);
+      }
+
+      function changeState(id, mode) {
+        if (!state.has(id) || !allowed.has(mode)) return false;
+        if (state.get(id) === mode) return false;
+        state.set(id, mode);
+        render();
+        return true;
+      }
+
+      function summary() {
+        const done = definitions.filter(a => state.get(a.id)==='completed');
+        const rests = definitions.filter(a => state.get(a.id)==='rest');
+        const total = done.reduce((sum,a) => sum+a.vp,0);
+        document.getElementById('today-value').innerHTML = num(total)+'<span class="unit">VP</span>';
+        document.getElementById('week-value').textContent = num(previousWeek+total)+' VP';
+        document.getElementById('wallet-value').innerHTML = num(wallet.available)+'<span class="unit">FC</span>';
+        const count = [];
+        if (done.length) count.push('실천 '+done.length+'개');
+        if (rests.length) count.push('휴식 '+rests.length+'개');
+        document.getElementById('record-count').textContent = count.length ? count.join(' · ') : '기록 전';
+      }
+
+      function render() {
+        root.replaceChildren();
+        definitions.forEach(a => {
+          const mode = state.get(a.id);
+          const card = document.createElement('article');
+          card.className = 'action';
+          card.dataset.id = a.id;
+          card.dataset.state = mode;
+          card.setAttribute('aria-labelledby', 'action-'+a.id);
+          const points=mode==='rest'?'': ' · +'+num(a.vp)+' VP';
+          card.innerHTML='<div class="action-info"><h3 class="action-title" id="action-'+a.id+'">'+a.title+'</h3><p class="action-label">'+a.detail+points+'</p></div>';
+          const controls = document.createElement('div');
+          controls.className = 'action-controls';
+          if (mode==='pending') {
+            const complete = document.createElement('button');
+            complete.type='button'; complete.className='btn primary'; complete.dataset.action='complete';
+            complete.textContent='실천'; complete.setAttribute('aria-label',a.title+' 실천 기록');
+            complete.addEventListener('click', () => {
+              if (changeState(a.id,'completed')) notify(a.title+' 실천을 기록했어요.');
+              focusCard(a.id);
+            });
+            const rest = document.createElement('button');
+            rest.type='button'; rest.className='btn secondary'; rest.dataset.action='rest';
+            rest.textContent='쉬어가기'; rest.setAttribute('aria-label',a.title+' 쉬어가기');
+            rest.addEventListener('click', () => {
+              if (changeState(a.id,'rest')) notify('오늘은 쉬어가기로 기록했어요.');
+              focusCard(a.id);
+            });
+            controls.append(complete,rest);
+          } else {
+            const row = document.createElement('div'); row.className='state-row';
+            const label=document.createElement('div'); label.className='state-label'+(mode==='rest'?' rest':'');
+            label.innerHTML = mode==='completed' ? '<span class="state-icon" aria-hidden="true">✓</span><span>실천 완료</span>' : '<span class="state-icon" aria-hidden="true">Ⅱ</span><span>쉬어감</span>';
+            const edit=document.createElement('button'); edit.type='button'; edit.className='edit-btn'; edit.dataset.action='edit';
+            edit.textContent='기록 수정'; edit.setAttribute('aria-label',a.title+' 기록 수정'); edit.addEventListener('click',()=>openEdit(a,edit));
+            row.append(label,edit); controls.append(row);
+          }
+          card.append(controls);
+          root.append(card);
+        });
+        summary();
+      }
+
+      function focusCard(id) {
+        const button = root.querySelector('[data-id="'+id+'"] button');
+        if (button) button.focus({preventScroll:true});
+      }
+      function makeButton(text, kind, onClick) {
+        const b = document.createElement('button'); b.type='button'; b.className='btn '+kind;
+        b.textContent=text; b.addEventListener('click',onClick); return b;
+      }
+      function openModal(title, message, buttons, opener) {
+        returnTarget=opener||document.activeElement; focusAfterClose=null;
+        dt.textContent=title; dm.textContent=message; da.replaceChildren(...buttons);
+        dialog.showModal();
+        da.querySelector('button')?.focus();
+      }
+      function closeModal() { if(dialog.open) dialog.close(); }
+      dialog.addEventListener('close', () => {
+        if (focusAfterClose) focusCard(focusAfterClose);
+        else if (returnTarget && returnTarget.isConnected) returnTarget.focus({preventScroll:true});
+        returnTarget=null; focusAfterClose=null;
+      });
+      function openEdit(action, opener) {
+        const current = state.get(action.id);
+        const items = [
+          ['completed','실천으로 기록','+'+num(action.vp)+' VP'],
+          ['rest','쉬어가기로 기록','0 VP'],
+          ['pending','오늘 기록 지우기','미기록']
+        ];
+        const buttons=items.map(([mode,title,extra])=>{
+          const b=makeButton(title,'secondary opt',()=>{
+            const changed=changeState(action.id,mode);
+            focusAfterClose=action.id;
+            closeModal();
+            if (changed) notify(mode==='pending'?'오늘 기록을 지웠어요.': '기록을 수정했어요.');
+          });
+          b.innerHTML='<strong>'+title+'</strong><small>'+extra+'</small>';
+          b.dataset.mode=mode; b.setAttribute('aria-pressed',String(current===mode));
+          return b;
+        });
+        buttons.push(makeButton('닫기','secondary',closeModal));
+        openModal(action.title+' 기록 수정','오늘의 기록을 다시 선택해 주세요.',buttons,opener);
+      }
+      document.getElementById('reset').addEventListener('click', e => {
+        const reset=makeButton('기록 초기화','primary',()=>{
+          definitions.forEach(a=>state.set(a.id,'pending')); render();
+          closeModal(); notify('가상 실천 기록을 초기화했어요.');
+        });
+        reset.id='confirm-reset';
+        openModal('프로토타입 초기화','오늘의 가상 실천 기록만 처음 상태로 되돌려요. 실제 기록이나 돈이 변경되지 않아요.',[
+          reset,makeButton('취소','secondary',closeModal)
+        ],e.currentTarget);
+      });
+      const upcoming = {
+        growth: ['내 성장','P-02에서 개인별 성장 기록 화면을 제작할 예정이에요. 지금은 오늘 화면의 누적 VP만 체험할 수 있어요.'],
+        wallet: ['FC 지갑','P-02에서 사용 가능 FC, 잠금 잔액, 거래 기록 화면을 제작할 예정이에요. 지금은 가상 잔액만 보여줘요.'],
+        more: ['더보기','가족 헌법, 참여 동의, 개인정보와 회고는 후속 단계에서 제작할 예정이에요.']
+      };
+      document.querySelectorAll('[data-upcoming]').forEach(b=>b.addEventListener('click',()=>{
+        const info=upcoming[b.dataset.upcoming];
+        openModal(info[0]+' · 다음 제작 단계',info[1],[makeButton('오늘 화면으로 돌아가기','primary',closeModal)],b);
+      }));
+      document.getElementById('nav-today').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+      render();
+    })();
+  </script>
+</body>
+</html>

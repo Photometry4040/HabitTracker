@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Family Value — 오늘의 실천</title>
+  <style>
+    :root {
+      --canvas: #f7f8f4; --card: #fff; --ink: #172a25; --muted: #52645d;
+      --green: #17634e; --green-soft: #e7f2ec; --green-pale: #f0f6f2;
+      --amber: #8a5a16; --amber-soft: #fff4df; --blue: #315d8a;
+      --line: #dee7e1; --shadow: 0 8px 28px rgba(32,57,45,.06);
+      --round: 20px; --small: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink); background: var(--canvas); font-size: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-bottom: 100px; }
+    body { margin: 0; min-width: 0; }
+    button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #315d8a; outline-offset: 3px; }
+    button:disabled { cursor: default; }
+    .shell { max-width: 1050px; margin: 0 auto; }
+    .header {
+      background: rgba(247,248,244,.97); border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; gap: 16px; align-items: center;
+      max-width: 1050px; margin: 0 auto; padding: 17px 26px;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
+    .brand-mark { position: relative; width: 42px; height: 42px; background: var(--green); border-radius: 14px; flex: 0 0 42px; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: #e5f4e8; width: 12px; height: 18px; top: 10px; }
+    .brand-mark::before { left: 11px; border-radius: 13px 2px 13px 2px; transform: rotate(-38deg); }
+    .brand-mark::after { right: 10px; border-radius: 2px 13px 2px 13px; transform: rotate(38deg); }
+    .brand-mark .stem { position: absolute; top: 22px; left: 20px; width: 2px; height: 10px; border-radius: 4px; background: #e5f4e8; }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -.7px; line-height: 1.15; white-space: nowrap; }
+    .brand-motto { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .header-meta { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+    .profile { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #d9e9e1; color: #285745; font-size: 14px; font-weight: 800; }
+    .reset { padding: 0 8px; min-height: 44px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .reset:hover { background: #edf0eb; }
+    main { padding: 28px 26px 108px; }
+    .demo-note { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 10px; background: #eef1eb; border-radius: 999px; }
+    .demo-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .page-head { padding: 19px 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .date { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 7px; }
+    h1 { margin: 0; font-size: clamp(27px,4vw,38px); line-height: 1.18; letter-spacing: -1.65px; }
+    .intro { margin: 9px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(250px,1fr); gap: 24px; align-items: start; }
+    .actions { display: grid; gap: 13px; min-width: 0; }
+    .section-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 1px; }
+    h2 { font-size: 17px; margin: 0; letter-spacing: -.4px; font-weight: 750; }
+    .record-count { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .action {
+      border: 1px solid var(--line); background: var(--card); border-radius: var(--round);
+      padding: 17px; box-shadow: var(--shadow); transition: border-color .15s, background-color .15s;
+    }
+    .action[data-state="completed"] { border-color: #a6c8b6; background: #f9fcfa; }
+    .action[data-state="rest"] { background: #f9faf7; border-color: #dce3db; }
+    .action-main { display: flex; gap: 12px; align-items: center; min-width: 0; }
+    .action-icon {
+      display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px;
+      border-radius: 14px; background: var(--green-soft); color: var(--green);
+      font-size: 23px; line-height: 1; font-weight: 700;
+    }
+    .action-icon.book { background: #e6f0f5; color:#315d8a; }
+    .action-icon.desk { background: #f1ecf6; color:#68528c; }
+    .action-icon.meal { background: #f7eedc; color:#8a5a16; }
+    .action-info { flex: 1; min-width: 0; }
+    .action-title { font-weight: 750; font-size: 16px; margin: 0; line-height: 1.35; overflow-wrap: anywhere; letter-spacing: -.3px; }
+    .action-label { color: var(--muted); margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
+    .points { font-size: 13px; font-weight: 750; color: var(--green); flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .action-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 10px 13px; border-radius: 12px; font-weight: 700;
+      font-size: 14px; gap: 7px; line-height: 1.25; text-align:center;
+    }
+    .btn.primary { color: #fff; background: var(--green); border: 1px solid var(--green); }
+    .btn.primary:hover { background:#0f5240; }
+    .btn.secondary { background: #fff; color: #435950; border: 1px solid var(--line); }
+    .btn.secondary:hover { background: #f1f5f0; }
+    .btn.tertiary { border: 1px solid var(--line); background: #fff; color: var(--green); }
+    .btn.tertiary:hover { background: var(--green-soft); }
+    .state-row { display:flex; gap: 8px; align-items: center; min-height:44px; grid-column: 1/-1; justify-content: space-between; }
+    .state-label { color: var(--green); font-size: 14px; font-weight: 700; display:flex; gap:7px; align-items:center; min-width:0; }
+    .state-label.rest { color: var(--muted); }
+    .state-icon { width: 24px; height:24px; display:grid; place-items:center; border-radius:50%; background: var(--green-soft); font-weight:800; flex:0 0 24px; }
+    .state-label.rest .state-icon { background:#edf0eb; }
+    .edit-btn { min-height:44px; padding:7px 12px; border:1px solid var(--line); border-radius:12px; font-size:13px; font-weight:700; white-space:nowrap; background:#fff; color: var(--muted); }
+    .edit-btn:hover { background:#f4f6f3; }
+    .side { display:grid; gap: 14px; min-width:0; }
+    .summary {
+      padding: 20px; border-radius: var(--round); background: var(--green); color:#fff;
+      box-shadow: 0 9px 24px rgba(23,99,78,.15);
+    }
+    .summary .kicker { margin:0 0 10px; color:#e1efe9; font-size:13px; font-weight:600; }
+    .summary .today-value { font-size: clamp(30px,5vw,42px); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.2; letter-spacing:-1.1px; margin:0; }
+    .unit { font-size: .47em; letter-spacing:0; margin-left:3px; font-weight:700; }
+    .summary hr { border:0; border-top:1px solid rgba(255,255,255,.27); margin:17px 0; }
+    .weekly { display:flex; align-items:center; justify-content:space-between; font-size:13px; gap:8px; }
+    .weekly strong { font-size:19px; font-weight:750; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .summary .hint { margin:13px 0 0; font-size:12px; color:#d9ede4; line-height:1.55; }
+    .wallet { padding:20px; border:1px solid #eedcaf; background: var(--amber-soft); color: #624413; border-radius:var(--round); }
+    .wallet-title { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:14px; font-weight:750; color:var(--amber); }
+    .wallet-title .coin { width:23px;height:23px; border:2px solid var(--amber); border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:900; }
+    .wallet-value { margin:0; color:var(--amber); font-size:32px; font-weight:800; letter-spacing:-.8px; font-variant-numeric:tabular-nums;}
+    .wallet p.note { font-size:13px; margin:9px 0 0; line-height:1.55; color:#63502e; }
+    .wallet-link { margin-top:9px; min-height:44px; padding:8px 0; display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; font-weight:700; font-size:13px; color:var(--amber); }
+    .wallet-link:hover, .growth-link:hover { text-decoration:underline; }
+    .growth-link { margin-top:5px; min-height:44px; padding:8px 0; display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; font-weight:700; font-size:13px; color:#fff; }
+    .growth-link:focus-visible { outline-color:#fff; }
+    .explain { border:1px solid var(--line); background:#fff; border-radius:var(--round); padding:17px 20px; font-size:13px; line-height:1.65; color:var(--muted); }
+    .explain strong {color:var(--ink);}
+    .explain p { margin:0; }
+    .explain p + p { margin-top:7px; }
+    .bottom-nav {
+      position: fixed; bottom:0; left:0; right:0; z-index:5; background:#fff;
+      border-top:1px solid var(--line); padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
+      box-shadow:0 -4px 20px rgba(22,50,38,.04);
+    }
+    .nav-inner { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:610px; gap:5px; margin:auto; }
+    .nav-btn { min-height:58px; border-radius:13px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:var(--muted); font-size:12px; font-weight:600; }
+    .nav-btn[aria-current="page"] { background:var(--green-soft); color:var(--green); font-weight:800; }
+    .nav-btn:hover { background:#eef3ed; }
+    .nav-icon { height:22px; font-size:20px; line-height:22px; }
+    .toast { position:fixed; z-index:10; left:50%; transform:translate(-50%,15px); bottom:90px; padding:11px 15px; border-radius:13px; background: #172a25; color:#fff; opacity:0; pointer-events:none; font-size:13px; font-weight:600; max-width:min(90vw,420px); width:max-content; transition:opacity .15s, transform .15s; line-height:1.45; }
+    .toast.open { opacity:1; transform:translate(-50%,0); }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    dialog {
+      width:min(92vw,400px); max-height:90dvh; border:1px solid var(--line); padding:0;
+      border-radius:22px; color:var(--ink); background:#fff; box-shadow:0 20px 70px rgba(10,32,22,.2);
+    }
+    dialog::backdrop { background:rgba(23,42,37,.48); }
+    .dialog-content { padding:24px; }
+    .dialog-title { font-size:21px; font-weight:800; margin:0 0 11px; letter-spacing:-.55px; }
+    .dialog-message { margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.65; }
+    .dialog-actions { display:grid; gap:9px; }
+    .dialog-actions .btn { width:100%; text-align:center; }
+    .opt { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; }
+    .opt strong { font-weight:750; }
+    .opt small { font-size:12px; color:var(--muted); white-space:nowrap; }
+    .opt[aria-pressed="true"] { border-color:var(--green); background:var(--green-soft); color:var(--green); }
+    @media(max-width:700px) {
+      .header-inner { padding:13px 16px; gap:8px; }
+      .brand-name { font-size:17px; }
+      .brand-mark { width:38px; height:38px; flex-basis:38px; border-radius:12px; }
+      .brand-mark::before { left:9px; top:8px; }
+      .brand-mark::after { right:8px; top:8px; }
+      .brand-mark .stem { left:18px; top:20px; }
+      .header-meta { gap:4px; }
+      .profile { gap:6px; font-size:12px; }
+      .avatar { width:28px;height:28px; font-size:12px; }
+      .reset { padding:0 5px; font-size:12px; }
+      main { padding:21px 16px 105px; }
+      .page-head { padding:16px 0 20px; }
+      .layout { grid-template-columns:1fr; gap:16px; }
+      .action { padding:14px; border-radius:18px; }
+      .action-main { gap:10px; }
+      .action-icon { flex-basis:42px;width:42px;height:42px;font-size:20px;border-radius:12px;}
+      .section-top { margin-bottom:2px; }
+      .action-title { font-size:16px; }
+      .points { font-size:12px; }
+      .side { gap:12px; }
+      .summary,.wallet { padding:17px; border-radius:18px; }
+      .explain { padding:15px 17px; }
+      .intro { font-size:14px; }
+    }
+    @media(max-width:365px) {
+      .header-inner { padding-left:12px;padding-right:12px; }
+      .profile span:last-child { display:none; }
+      .brand-name { font-size:16px; }
+      main { padding-left:12px;padding-right:12px; }
+      .action-title { font-size:15px; }
+      .action-icon { width:36px;height:36px;flex-basis:36px;font-size:18px; }
+      .points { font-size:11px; }
+      .action-main { gap:8px; }
+      .btn { font-size:13px; padding:9px 6px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important;scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span class="stem"></span></div>
+        <div><div class="brand-name">Family Value</div><span class="brand-motto">내가 잘하자.</span></div>
+      </div>
+      <div class="header-meta">
+        <div class="profile"><span class="avatar" aria-hidden="true">A</span><span>자녀 A</span></div>
+        <button type="button" class="reset" id="reset" aria-label="가상 실천 기록 초기화">초기화</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <span class="demo-note">프로토타입 · 가상 데이터</span>
+    <div class="page-head">
+      <div>
+        <p class="date">2026년 12월 25일 금요일</p>
+        <h1>오늘의 실천</h1>
+        <p class="intro">내가 정한 작은 계획을 하나씩 실천해요.</p>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="actions" aria-labelledby="action-heading">
+        <div class="section-top"><h2 id="action-heading">나의 계획</h2><span class="record-count" id="record-count">아직 기록이 없어요</span></div>
+        <div id="action-list" style="display:grid;gap:13px"></div>
+      </section>
+      <aside class="side" aria-label="나의 성장 및 FC 지갑">
+        <section class="summary" aria-labelledby="growth-heading">
+          <p class="kicker" id="growth-heading">오늘 쌓은 실천 가치</p>
+          <p class="today-value" id="today-value">0<span class="unit">VP</span></p>
+          <hr>
+          <div class="weekly"><span>이번 주 나의 성장</span><strong id="week-value">45,000 VP</strong></div>
+          <p class="hint">가상의 이전 실천 45,000 VP에 오늘의 기록이 더해져요.</p>
+          <button class="growth-link" type="button" data-upcoming="growth">내 성장 보기 <span aria-hidden="true">›</span></button>
+        </section>
+        <section class="wallet" aria-labelledby="wallet-heading">
+          <p class="wallet-title" id="wallet-heading"><span class="coin" aria-hidden="true">F</span> 나의 FC 지갑</p>
+          <p class="wallet-value" id="wallet-value">30<span class="unit">FC</span></p>
+          <p class="note">가족 안에서 교환을 연습하는 사이버머니예요. 일상 실천으로 FC가 자동 적립되지는 않아요.</p>
+          <button class="wallet-link" type="button" data-upcoming="wallet">지갑 보기 <span aria-hidden="true">›</span></button>
+        </section>
+        <section class="explain" aria-label="VP와 FC 안내">
+          <p><strong>VP</strong>는 내가 실천한 행동의 성장 기록이에요. 현금으로 바꿀 수 없어요.</p>
+          <p><strong>FC</strong>는 가족끼리 합의해 사용하는 별도 교환 단위예요.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <nav class="bottom-nav" aria-label="주 메뉴">
+    <div class="nav-inner">
+      <button type="button" class="nav-btn" id="nav-today" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>오늘</button>
+      <button type="button" class="nav-btn" data-upcoming="growth"><span class="nav-icon" aria-hidden="true">↗</span>내 성장</button>
+      <button type="button" class="nav-btn" data-upcoming="wallet"><span class="nav-icon" aria-hidden="true">▣</span>FC 지갑</button>
+      <button type="button" class="nav-btn" data-upcoming="more"><span class="nav-icon" aria-hidden="true">☰</span>더보기</button>
+    </div>
+  </nav>
+  <div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <div class="dialog-content">
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="dialog-message" id="dialog-message"></p>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </div>
+  </dialog>
+  <noscript><p style="text-align:center;padding:18px;font-size:15px">이 프로토타입을 체험하려면 브라우저의 JavaScript를 활성화해 주세요.</p></noscript>
+  <script>
+    'use strict';
+    (() => {
+      const definitions = Object.freeze([
+        Object.freeze({id:'study', title:'자기주도학습', detail:'60분', vp:15000, icon:'▤', theme:'book'}),
+        Object.freeze({id:'desk', title:'내 책상 정리', detail:'5분', vp:3000, icon:'▦', theme:'desk'}),
+        Object.freeze({id:'meal', title:'먹은 그릇 치우기', detail:'식사 후', vp:2000, icon:'◉', theme:'meal'})
+      ]);
+      const previousWeek = 45000;
+      const wallet = Object.freeze({available:30});
+      const allowed = new Set(['pending', 'completed', 'rest']);
+      const state = new Map(definitions.map(a => [a.id,'pending']));
+      const root = document.getElementById('action-list');
+      const dialog = document.getElementById('dialog');
+      const dt = document.getElementById('dialog-title');
+      const dm = document.getElementById('dialog-message');
+      const da = document.getElementById('dialog-actions');
+      const announce = document.getElementById('announcement');
+      const toast = document.getElementById('toast');
+      const num = n => n.toLocaleString('ko-KR');
+      let toastTimer;
+      let returnTarget = null;
+      let focusAfterClose = null;
+
+      function notify(message) {
+        announce.textContent = '';
+        announce.textContent = message;
+        toast.textContent = message;
+        toast.classList.add('open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('open'), 2400);
+      }
+
+      function changeState(id, mode) {
+        if (!state.has(id) || !allowed.has(mode)) return false;
+        if (state.get(id) === mode) return false;
+        state.set(id, mode);
+        render();
+        return true;
+      }
+
+      function summary() {
+        const done = definitions.filter(a => state.get(a.id)==='completed');
+        const rests = definitions.filter(a => state.get(a.id)==='rest');
+        const total = done.reduce((sum,a) => sum+a.vp,0);
+        document.getElementById('today-value').innerHTML = num(total)+'<span class="unit">VP</span>';
+        document.getElementById('week-value').textContent = num(previousWeek+total)+' VP';
+        document.getElementById('wallet-value').innerHTML = num(wallet.available)+'<span class="unit">FC</span>';
+        const count = [];
+        if (done.length) count.push('실천 '+done.length+'개');
+        if (rests.length) count.push('휴식 '+rests.length+'개');
+        document.getElementById('record-count').textContent = count.length ? count.join(' · ') : '아직 기록이 없어요';
+      }
+
+      function render() {
+        root.replaceChildren();
+        definitions.forEach(a => {
+          const mode = state.get(a.id);
+          const card = document.createElement('article');
+          card.className = 'action';
+          card.dataset.id = a.id;
+          card.dataset.state = mode;
+          card.setAttribute('aria-labelledby', 'action-'+a.id);
+          const pointLabel = mode==='rest' ? '휴식 기록' : '+'+num(a.vp)+' VP';
+          card.innerHTML = '<div class="action-main">'+
+            '<div class="action-icon '+a.theme+'" aria-hidden="true">'+a.icon+'</div>'+
+            '<div class="action-info"><h3 class="action-title" id="action-'+a.id+'">'+a.title+'</h3>'+
+            '<p class="action-label">'+a.detail+'</p></div>'+
+            '<div class="points" aria-label="'+(mode==='rest'?'휴식 기록':num(a.vp)+' VP')+'">'+pointLabel+'</div></div>';
+          const controls = document.createElement('div');
+          controls.className = 'action-controls';
+          if (mode==='pending') {
+            const complete = document.createElement('button');
+            complete.type='button'; complete.className='btn primary'; complete.dataset.action='complete';
+            complete.textContent='실천 기록'; complete.setAttribute('aria-label',a.title+' 실천 기록');
+            complete.addEventListener('click', () => {
+              if (changeState(a.id,'completed')) notify(a.title+' 실천을 기록했어요.');
+              focusCard(a.id);
+            });
+            const rest = document.createElement('button');
+            rest.type='button'; rest.className='btn secondary'; rest.dataset.action='rest';
+            rest.textContent='쉬어가기'; rest.setAttribute('aria-label',a.title+' 쉬어가기');
+            rest.addEventListener('click', () => {
+              if (changeState(a.id,'rest')) notify('오늘은 쉬어가기로 기록했어요.');
+              focusCard(a.id);
+            });
+            controls.append(complete,rest);
+          } else {
+            const row = document.createElement('div'); row.className='state-row';
+            const label=document.createElement('div'); label.className='state-label'+(mode==='rest'?' rest':'');
+            label.innerHTML = mode==='completed' ? '<span class="state-icon" aria-hidden="true">✓</span><span>실천 기록 완료</span>' : '<span class="state-icon" aria-hidden="true">Ⅱ</span><span>쉬어가기 기록</span>';
+            const edit=document.createElement('button'); edit.type='button'; edit.className='edit-btn'; edit.dataset.action='edit';
+            edit.textContent='기록 수정'; edit.setAttribute('aria-label',a.title+' 기록 수정'); edit.addEventListener('click',()=>openEdit(a,edit));
+            row.append(label,edit); controls.append(row);
+          }
+          card.append(controls);
+          root.append(card);
+        });
+        summary();
+      }
+
+      function focusCard(id) {
+        const button = root.querySelector('[data-id="'+id+'"] button');
+        if (button) button.focus({preventScroll:true});
+      }
+      function makeButton(text, kind, onClick) {
+        const b = document.createElement('button'); b.type='button'; b.className='btn '+kind;
+        b.textContent=text; b.addEventListener('click',onClick); return b;
+      }
+      function openModal(title, message, buttons, opener) {
+        returnTarget=opener||document.activeElement; focusAfterClose=null;
+        dt.textContent=title; dm.textContent=message; da.replaceChildren(...buttons);
+        dialog.showModal();
+        da.querySelector('button')?.focus();
+      }
+      function closeModal() { if(dialog.open) dialog.close(); }
+      dialog.addEventListener('close', () => {
+        if (focusAfterClose) focusCard(focusAfterClose);
+        else if (returnTarget && returnTarget.isConnected) returnTarget.focus({preventScroll:true});
+        returnTarget=null; focusAfterClose=null;
+      });
+      function openEdit(action, opener) {
+        const current = state.get(action.id);
+        const items = [
+          ['completed','실천으로 기록','+'+num(action.vp)+' VP'],
+          ['rest','쉬어가기로 기록','0 VP'],
+          ['pending','오늘 기록 지우기','미기록']
+        ];
+        const buttons=items.map(([mode,title,extra])=>{
+          const b=makeButton(title,'secondary opt',()=>{
+            const changed=changeState(action.id,mode);
+            focusAfterClose=action.id;
+            closeModal();
+            if (changed) notify(mode==='pending'?'오늘 기록을 지웠어요.': '기록을 수정했어요.');
+          });
+          b.innerHTML='<strong>'+title+'</strong><small>'+extra+'</small>';
+          b.dataset.mode=mode; b.setAttribute('aria-pressed',String(current===mode));
+          return b;
+        });
+        buttons.push(makeButton('닫기','secondary',closeModal));
+        openModal(action.title+' 기록 수정','잘못 기록했거나 마음이 바뀌었다면 다시 선택할 수 있어요. 수정은 벌점이 아니에요.',buttons,opener);
+      }
+      document.getElementById('reset').addEventListener('click', e => {
+        const reset=makeButton('가상 기록 초기화','primary',()=>{
+          definitions.forEach(a=>state.set(a.id,'pending')); render();
+          closeModal(); notify('가상 실천 기록을 초기화했어요.');
+        });
+        reset.id='confirm-reset';
+        openModal('프로토타입 초기화','오늘의 가상 실천 기록만 처음 상태로 되돌려요. 실제 기록이나 돈이 변경되지 않아요.',[
+          reset,makeButton('취소','secondary',closeModal)
+        ],e.currentTarget);
+      });
+      const upcoming = {
+        growth: ['내 성장','P-02에서 개인별 성장 기록 화면을 제작할 예정이에요. 지금은 오늘 화면의 누적 VP만 체험할 수 있어요.'],
+        wallet: ['FC 지갑','P-02에서 사용 가능 FC, 잠금 잔액, 거래 기록 화면을 제작할 예정이에요. 지금은 가상 잔액만 보여줘요.'],
+        more: ['더보기','가족 헌법, 참여 동의, 개인정보와 회고는 후속 단계에서 제작할 예정이에요.']
+      };
+      document.querySelectorAll('[data-upcoming]').forEach(b=>b.addEventListener('click',()=>{
+        const info=upcoming[b.dataset.upcoming];
+        openModal(info[0]+' · 다음 제작 단계',info[1],[makeButton('오늘 화면으로 돌아가기','primary',closeModal)],b);
+      }));
+      document.getElementById('nav-today').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+      render();
+    })();
+  </script>
+</body>
+</html>
