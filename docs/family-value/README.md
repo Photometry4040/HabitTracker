@@ -2,6 +2,8 @@
 
 **개발 기준선: v0.13 · 2026-12-25 제품 기획 승인**
 
+**실행 체계: v1.1 · 2026-12-26 ORCA/Claude Code 총괄**
+
 이 디렉터리는 승인된 가족 성장 프로젝트의 설계·프로토타입과 실행 계획을 보관한다. 현재 HabitTracker 앱의 기존 동작을 단계적으로 유지하면서 새 기능을 도입한다.
 
 ## 처음 읽을 파일
@@ -12,10 +14,13 @@
 | 2 | [개발 핸드오프](development/DEVELOPMENT_HANDOFF.md) | PR 순서, 구현 경계, 의존성과 검증 |
 | 3 | [통합 기획](Family_Value_Plan_v0.13.md) | P-05·P-06 및 기존 계획의 최신 정리 |
 | 4 | [v0.13 HTML](prototypes/Family_Value_Review_v0.13.html) | 파일을 로컬 브라우저에서 여는 체험판 |
-| 5 | [Codex 시작 프롬프트](development/CODEX_START.md) | 첫 구현 작업과 산출물 |
-| 6 | [Claude Code 시작 프롬프트](development/CLAUDE_CODE_START.md) | 독립 검토와 후속 구현 |
-| 7 | [협업 규칙](development/AGENT_PROTOCOL.md) | 브랜치, 작업 분담, 리뷰 및 기록 |
-| 8 | [검증 안내](verification/README.md) | 재실행, 검증 범위, 남은 위험 |
+| 5 | [Claude Code 시작 프롬프트](development/CLAUDE_CODE_START.md) | ORCA 총괄 및 연속 개발 |
+| 6 | [ORCA 실행 절차](development/ORCA_RUNBOOK.md) | 실제 skill 확인·DAG·게이트·재개 |
+| 7 | [Sonnet 워커](development/SONNET_WORKER_START.md) | 실제 구현 및 테스트 |
+| 8 | [Codex 기술 검증](development/CODEX_START.md) | 독립 기술 검증 |
+| 9 | [Antigravity 디자인 검증](development/ANTIGRAVITY_START.md) | 독립 UI/UX 검증 |
+| 10 | [협업 규칙](development/AGENT_PROTOCOL.md) | 브랜치, 작업 분담, 리뷰 및 기록 |
+| 11 | [검증 안내](verification/README.md) | 재실행, 검증 범위, 남은 위험 |
 
 - `specs/`에는 동결된 요구사항·설계·데이터 계약·TDD·UI 설계를 보관한다.
 - `history/`에는 각 단계 상세 검토 자료와 초기 이관안이 있다.
